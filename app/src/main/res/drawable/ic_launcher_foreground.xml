@@ -1,0 +1,62 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Warm Cozy Lamp Glow / Nook Arch Backdrop -->
+    <path
+        android:fillColor="#FBE8C5"
+        android:pathData="M30,30 C30,18 78,18 78,30 L78,76 C78,76 30,76 30,76 Z" />
+
+    <!-- Nook Shelf / Desk Base -->
+    <path
+        android:fillColor="#5C3D2E"
+        android:pathData="M20,76 L88,76 C90,76 90,82 88,82 L20,82 C18,82 18,76 20,76 Z" />
+
+    <!-- Bible Leather Cover Shadow / Base -->
+    <path
+        android:fillColor="#2C1E16"
+        android:pathData="M26,75 L54,71 L82,75 L84,77 L54,73 L24,77 Z" />
+
+    <!-- Bible Leather Cover Side Wings -->
+    <path
+        android:fillColor="#4A1521"
+        android:pathData="M25,48 C37,42 52,43 54,46 L54,72 C52,69 37,68 25,74 Z" />
+    <path
+        android:fillColor="#4A1521"
+        android:pathData="M83,48 C71,42 56,43 54,46 L54,72 C56,69 71,68 83,74 Z" />
+
+    <!-- Open Bible Pages (Left and Right) -->
+    <path
+        android:fillColor="#FFFDF6"
+        android:pathData="M27,46 C37,40 51,41 53,44 L53,70 C51,67 37,66 27,72 Z" />
+    <path
+        android:fillColor="#FFFDF6"
+        android:pathData="M81,46 C71,40 57,41 55,44 L55,70 C57,67 71,66 81,72 Z" />
+
+    <!-- Page Shading / Spine Shadow -->
+    <path
+        android:fillColor="#EFE6D5"
+        android:pathData="M52,44 C53,44 54,45 54,71 C53,70 52,70 52,44 Z" />
+
+    <!-- Page Text Line Accents (Left Page) -->
+    <path
+        android:fillColor="#C3AC93"
+        android:pathData="M32,51 L48,47 L48,49 L32,53 Z M32,56 L48,52 L48,54 L32,58 Z M32,61 L46,58 L46,60 L32,63 Z" />
+
+    <!-- Page Text Line Accents (Right Page) -->
+    <path
+        android:fillColor="#C3AC93"
+        android:pathData="M60,47 L76,51 L76,53 L60,49 Z M60,52 L76,56 L76,58 L60,54 Z M60,58 L74,61 L74,63 L60,60 Z" />
+
+    <!-- Gold Ribbon Bookmark -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M52,45 L56,45 L57,78 L54,75 L51,78 Z" />
+
+    <!-- Gold Cross Accent above/behind Bible in the Nook -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M52,24 L56,24 L56,38 L52,38 Z M47,28 L61,28 L61,31 L47,31 Z" />
+</vector>

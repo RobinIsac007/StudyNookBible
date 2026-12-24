@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_choose_passage">Choose book and chapter</string>
+    <string name="reader_choose_edition">Choose Bible edition</string>
+    <string name="reader_text_button">Aa</string>
+    <string name="reader_parallel_more">" +%1$d"</string>
+    <string name="reader_next_chapter">Next: %1$s %2$d  →</string>
+    <string name="reader_failed_title">The Bible could not be opened</string>
+    <string name="reader_failed_body">Something went wrong while reading the bundled text.</string>
+    <string name="reader_retry">Try again</string>
+
+    <string name="reader_clear_selection">Clear selection</string>
+    <string name="reader_highlight">Highlight</string>
+    <string name="reader_remove_highlight">Remove highlight</string>
+    <string name="reader_bookmark">Bookmark</string>
+    <string name="reader_copy">Copy</string>
+    <string name="reader_share">Share</string>
+    <string name="reader_compare">Compare</string>
+    <string name="reader_explain">Explain</string>
+    <string name="reader_bookmarked">Bookmarked</string>
+    <string name="reader_bookmark_removed">Bookmark removed</string>
+    <string name="reader_copied">Copied</string>
+    <string name="reader_clip_label">Bible verse</string>
+
+    <string name="reader_plan_day">Day %1$d · %2$d of %3$d</string>
+    <string name="reader_plan_done_next">Done · Next</string>
+    <string name="reader_plan_done">Done</string>
+    <string name="reader_plan_day_complete">Day complete</string>
+
+    <string name="picker_old_testament">Old Testament</string>
+    <string name="picker_new_testament">New Testament</string>
+    <string name="picker_chapter">Choose a chapter</string>
+    <string name="picker_verse">Jump to a verse</string>
+    <string name="picker_read_from_start">From verse 1</string>
+    <string name="picker_back">Back</string>
+
+    <string name="editions_read_in">Read in</string>
+    <string name="editions_alongside">Read alongside</string>
+    <string name="editions_alongside_hint">Up to two more editions, shown verse by verse.</string>
+    <string name="editions_layout_under">Under each verse</string>
+    <string name="editions_layout_columns">Side by side</string>
+
+    <string name="text_preview">In the beginning was the Word, and the Word was with God, and the Word was God.</string>
+    <string name="text_size">Text size</string>
+    <string name="text_spacing">Line spacing</string>
+    <string name="text_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_sepia">Sepia</string>
+    <string name="theme_dark">Dark</string>
+    <string name="reader_search">Search</string>
+    <string name="reader_note">Note</string>
+    <string name="reader_has_note">Has a note</string>
+    <string name="reader_listen">Read aloud</string>
+    <string name="reader_listening">Reading aloud</string>
+    <string name="reader_listen_rate">%1$s×</string>
+    <string name="reader_listen_stop">Stop reading aloud</string>
+    <string name="reader_voice_missing">This phone has no voice for this language yet</string>
+    <string name="reader_voice_install">Get voice</string>
+    <string name="reader_card_title">Share</string>
+    <string name="reader_card_style">Card style</string>
+    <string name="reader_card_share_image">Share image</string>
+    <string name="reader_card_share_text">Share text</string>
+    <string name="reader_card_failed">Could not make the image</string>
+    <string name="reader_footnote">%1$s · note %2$s</string>
+    <string name="reader_related">Related</string>
+    <string name="reader_related_title">Related to %1$s</string>
+    <string name="reader_related_none">No related verses for this verse in this edition.</string>
+    <string name="reader_related_source">Cross-references from OpenBible.info (CC BY)</string>
+</resources>

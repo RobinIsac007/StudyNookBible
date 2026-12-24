@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_hint">சொற்கள் அல்லது வசனக் குறிப்பைத் தேடுங்கள்</string>
+    <string name="search_clear">தேடலை அழி</string>
+    <string name="search_all">முழு வேதாகமம்</string>
+    <string name="search_old">பழைய ஏற்பாடு</string>
+    <string name="search_new">புதிய ஏற்பாடு</string>
+    <string name="search_go_to">%1$s-க்குச் செல்</string>
+    <string name="search_recent">சமீபத்திய தேடல்கள்</string>
+    <string name="search_clear_recent">அழி</string>
+    <string name="search_empty_title">எந்த வசனத்தையும் கண்டுபிடியுங்கள்</string>
+    <string name="search_empty_body">“சமாதானம்” போன்ற ஒரு சொல்லையோ, John 3:16, jn 3 16, ரோமர் 8:28 போன்ற குறிப்பையோ தட்டச்சு செய்யுங்கள்.</string>
+    <plurals name="search_count">
+        <item quantity="one">%1$d வசனம்</item>
+        <item quantity="other">%1$d வசனங்கள்</item>
+    </plurals>
+    <string name="search_count_limited">%2$d வசனங்களில் முதல் %1$d காட்டப்படுகின்றன. குறைக்க இன்னொரு சொல்லையோ வடிகட்டியையோ சேருங்கள்.</string>
+    <string name="search_none">%2$s-இல் “%1$s” உள்ள வசனம் இல்லை.</string>
+</resources>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plans_title">Reading plans</string>
+    <string name="plans_subtitle">A steady rhythm through Scripture, at your pace.</string>
+    <string name="plans_your_plans">Your plans</string>
+    <string name="plans_start_new">Start a plan</string>
+    <string name="plans_finished">Finished</string>
+    <string name="plans_empty_title">Pick a plan to begin</string>
+    <string name="plans_empty_body">Chapters you read are ticked off automatically, and you can catch up with one tap if you fall behind.</string>
+    <string name="plans_create_title">Create your own</string>
+    <string name="plans_create_body">Choose the books and how many days.</string>
+    <string name="plans_catholic_tag">73 books</string>
+    <string name="plans_today_home_title">Your reading plan</string>
+    <string name="plans_see_all">See all</string>
+    <string name="plans_find_title">Find a plan that fits your pace</string>
+    <string name="plans_find_body">From the Gospels in 30 days to the whole Bible in a year.</string>
+
+    <string name="plan_day_of">Day %1$d of %2$d</string>
+    <string name="plan_chapters_read">%1$d of %2$d chapters</string>
+    <string name="plan_read">Read</string>
+    <string name="plan_read_day">Read day %1$d</string>
+    <string name="plan_today_done">Today\'s reading is done</string>
+    <string name="plan_read_ahead">Read ahead</string>
+    <string name="plan_resume">Resume</string>
+    <string name="plan_complete_title">You finished this plan</string>
+    <string name="plan_complete_body">Well done. Every chapter has been read.</string>
+    <plurals name="plan_days_read_month">
+        <item quantity="one">%d day read this month</item>
+        <item quantity="other">%d days read this month</item>
+    </plurals>
+
+    <string name="plan_status_on_track">On track</string>
+    <string name="plan_status_paused">Paused</string>
+    <string name="plan_status_completed">Completed</string>
+    <plurals name="plan_status_behind">
+        <item quantity="one">%d day behind</item>
+        <item quantity="other">%d days behind</item>
+    </plurals>
+    <plurals name="plan_status_ahead">
+        <item quantity="one">%d day ahead</item>
+        <item quantity="other">%d days ahead</item>
+    </plurals>
+    <plurals name="plan_status_upcoming">
+        <item quantity="one">Starts tomorrow</item>
+        <item quantity="other">Starts in %d days</item>
+    </plurals>
+
+    <string name="plan_up_next">Up next</string>
+    <string name="plan_schedule">Schedule</string>
+    <string name="plan_day">Day %d</string>
+    <string name="plan_mark_day">Mark day as read</string>
+    <string name="plan_unmark_day">Mark day as unread</string>
+    <string name="plan_not_found">This plan no longer exists.</string>
+    <string name="plan_options">Plan options</string>
+    <string name="plan_pause">Pause plan</string>
+    <string name="plan_reminder">Daily reminder</string>
+    <string name="plan_reminder_at">Reminder at %s</string>
+    <string name="plan_reminder_off">Turn off reminder</string>
+    <string name="plan_reset">Start again</string>
+    <string name="plan_delete">Remove plan</string>
+    <string name="plan_reset_title">Start this plan again?</string>
+    <string name="plan_reset_body">Your ticks are cleared and the plan restarts today.</string>
+    <string name="plan_delete_title">Remove this plan?</string>
+    <string name="plan_delete_body">The plan and its progress are deleted.</string>
+    <string name="plan_cancel">Cancel</string>
+    <string name="plan_confirm">OK</string>
+    <string name="plan_set">Set</string>
+
+    <plurals name="plan_behind_banner">
+        <item quantity="one">You\'re %d day behind. No pressure. Choose how to catch up.</item>
+        <item quantity="other">You\'re %d days behind. No pressure. Choose how to catch up.</item>
+    </plurals>
+    <string name="plan_catch_up">Catch up</string>
+    <string name="plan_catch_up_title">How would you like to catch up?</string>
+    <string name="plan_catch_up_shift">Shift my schedule</string>
+    <string name="plan_catch_up_shift_body">Carry on from where you stopped. The plan finishes a little later.</string>
+    <string name="plan_catch_up_spread">Spread over the next week</string>
+    <string name="plan_catch_up_spread_body">Add the missed chapters to the next 7 days. You still finish on time.</string>
+    <string name="plan_catch_up_skip">Skip and continue</string>
+    <string name="plan_catch_up_skip_body">Leave the missed chapters out and read today\'s reading.</string>
+    <string name="plan_caught_up">Your schedule is up to date</string>
+    <string name="plan_reminder_set">Reminder set</string>
+    <string name="plan_reminder_cleared">Reminder turned off</string>
+
+    <string name="setup_title_custom">New plan</string>
+    <string name="setup_books">Books</string>
+    <string name="setup_canon">Canon</string>
+    <string name="setup_protestant">66 books</string>
+    <string name="setup_catholic">73 books</string>
+    <string name="setup_catholic_note">The 73-book plan is read in the Douay–Rheims.</string>
+    <string name="setup_ot">Old Testament</string>
+    <string name="setup_nt">New Testament</string>
+    <string name="setup_all">All</string>
+    <string name="setup_none">None</string>
+    <string name="setup_length">Length</string>
+    <plurals name="setup_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="setup_per_day">About %1$s chapters a day · %2$d chapters</string>
+    <string name="setup_name">Plan name</string>
+    <string name="setup_start">Start date</string>
+    <string name="setup_today">Today</string>
+    <string name="setup_change">Change</string>
+    <string name="setup_preview">First days</string>
+    <string name="setup_choose_books">Choose at least one book.</string>
+    <string name="setup_start_plan">Start plan</string>
+    <string name="setup_two_books">%1$s &amp; %2$s</string>
+    <string name="setup_many_books">%1$s to %2$s</string>
+
+    <string name="template_gospels30">The Gospels in 30 days</string>
+    <string name="template_gospels30_body">Matthew, Mark, Luke and John, every chapter.</string>
+    <string name="template_psalms_proverbs60">Psalms &amp; Proverbs</string>
+    <string name="template_psalms_proverbs60_body">Prayer and wisdom over two months.</string>
+    <string name="template_nt60">New Testament in 60 days</string>
+    <string name="template_nt60_body">Every New Testament chapter at a brisk pace.</string>
+    <string name="template_nt90">New Testament in 90 days</string>
+    <string name="template_nt90_body">Every New Testament chapter, a little each day.</string>
+    <string name="template_bible180">Whole Bible in 180 days</string>
+    <string name="template_bible180_body">All 66 books in six months.</string>
+    <string name="template_bible365">Whole Bible in a year</string>
+    <string name="template_bible365_body">All 66 books, about 15 minutes a day.</string>
+    <string name="template_catholic365">Catholic Bible in a year</string>
+    <string name="template_catholic365_body">All 73 books, read in the Douay–Rheims.</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">நூலகம்</string>
+    <string name="library_highlights">நிறக்குறிகள்</string>
+    <string name="library_bookmarks">புத்தகக்குறிகள்</string>
+    <string name="library_notes">குறிப்புகள்</string>
+    <string name="library_all_colours">அனைத்தும்</string>
+    <string name="library_colour">நிறக்குறியின் நிறம்</string>
+    <string name="library_delete">நீக்கு</string>
+    <string name="library_undo">செயல்தவிர்</string>
+    <string name="library_highlight_removed">நிறக்குறி நீக்கப்பட்டது</string>
+    <string name="library_bookmark_removed">புத்தகக்குறி நீக்கப்பட்டது</string>
+    <string name="library_note_deleted">குறிப்பு நீக்கப்பட்டது</string>
+    <string name="library_empty_highlights">இன்னும் நிறக்குறிகள் இல்லை. வாசிக்கும்போது ஒரு வசனத்தைத் தட்டி நிறத்தைத் தேர்வுசெய்யுங்கள்.</string>
+    <string name="library_empty_bookmarks">இன்னும் புத்தகக்குறிகள் இல்லை. வாசிக்கும்போது ஒரு வசனத்தைத் தட்டி, புத்தகக்குறி என்பதைத் தொடுங்கள்.</string>
+    <string name="library_empty_notes">இன்னும் குறிப்புகள் இல்லை. வாசிக்கும்போது ஒரு வசனத்தைத் தட்டி, குறிப்பு என்பதைத் தொடுங்கள்.</string>
+    <string name="note_new">புதிய குறிப்பு</string>
+    <string name="note_edit">குறிப்பு</string>
+    <string name="note_done">முடிந்தது</string>
+    <string name="note_open_passage">இந்தப் பகுதியை வாசி →</string>
+    <string name="note_title_hint">தலைப்பு</string>
+    <string name="note_body_hint">இதில் உங்களைத் தொட்டது எது?</string>
+    <string name="note_delete_title">இந்தக் குறிப்பை நீக்கவா?</string>
+    <string name="note_delete_body">இந்தக் குறிப்பு இந்தச் சாதனத்திலிருந்து நீக்கப்படும்.</string>
+    <string name="note_keep">வைத்திரு</string>
+    <string name="history_title">வாசிப்பு வரலாறு</string>
+    <string name="history_empty">நீங்கள் வாசிக்கும் அதிகாரங்கள் இங்கே தோன்றும்.</string>
+    <string name="history_today">இன்று</string>
+    <string name="history_yesterday">நேற்று</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">Today in the Bible</string>
+    <string name="widget_description">The verse of the day and today\'s reading from your plan</string>
+    <string name="widget_verse_of_day">Verse of the day</string>
+    <string name="widget_plans">Reading plans</string>
+    <string name="widget_no_plan">Start a plan to see today\'s reading here</string>
+    <string name="widget_plan_day">Day %1$d of %2$d · %3$s</string>
+    <string name="widget_plan_done">Day %1$d of %2$d done · next %3$s</string>
+    <string name="widget_plan_done_description">Today\'s reading is done</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_bible_title">Study Nook Bible-ലേക്ക് സ്വാഗതം</string>
+    <string name="onboarding_bible_body">ഏത് ബൈബിൾ വായിക്കാനാണ് ഇഷ്ടം? ഇവയെല്ലാം ഇന്റർനെറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കും.</string>
+    <string name="onboarding_bible_note">വായനയിലെ പതിപ്പ് ബട്ടണിൽനിന്ന് എപ്പോൾ വേണമെങ്കിലും മാറ്റാം, അല്ലെങ്കിൽ രണ്ടെണ്ണം ഒരുമിച്ച് വായിക്കാം.</string>
+    <string name="onboarding_comfort_title">എളുപ്പം വായിക്കാൻ</string>
+    <string name="onboarding_comfort_body">ഒരു രൂപവും അക്ഷരവലുപ്പവും തിരഞ്ഞെടുക്കുക. രണ്ടും പിന്നീട് ക്രമീകരണങ്ങളിൽ മാറ്റാം.</string>
+    <string name="onboarding_text_size">അക്ഷരവലുപ്പം</string>
+    <string name="onboarding_theme_system">സിസ്റ്റം</string>
+    <string name="onboarding_theme_light">ലൈറ്റ്</string>
+    <string name="onboarding_theme_sepia">താൾ</string>
+    <string name="onboarding_theme_dark">ഇരുൾ</string>
+    <string name="onboarding_habit_title">ദിവസവും അൽപം</string>
+    <string name="onboarding_habit_body">വായനാ പദ്ധതി ദിവസവും കുറച്ച് അദ്ധ്യായങ്ങളായി ബൈബിളിലൂടെ നയിക്കും. ഓർമ്മപ്പെടുത്തൽ തുടരാൻ സഹായിക്കും.</string>
+    <string name="onboarding_reminder">ദിവസേനയുള്ള ഓർമ്മപ്പെടുത്തൽ</string>
+    <string name="onboarding_reminder_at">ദിവസവും %1$s-ന്</string>
+    <string name="onboarding_reminder_off">ഓഫ്</string>
+    <string name="onboarding_change_time">സമയം മാറ്റുക</string>
+    <string name="onboarding_habit_note">ദിവസങ്ങൾ മാറ്റാനോ ഓഫാക്കാനോ എപ്പോൾ വേണമെങ്കിലും ക്രമീകരണങ്ങളിൽ പോകാം.</string>
+    <string name="onboarding_choose_plan">വായനാ പദ്ധതി തിരഞ്ഞെടുക്കുക</string>
+    <string name="onboarding_start_reading">വായന തുടങ്ങുക</string>
+    <string name="onboarding_next">അടുത്തത്</string>
+    <string name="onboarding_back">തിരികെ</string>
+</resources>

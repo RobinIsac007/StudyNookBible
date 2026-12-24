@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_hint">Search words or a reference</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_all">Whole Bible</string>
+    <string name="search_old">Old Testament</string>
+    <string name="search_new">New Testament</string>
+    <string name="search_go_to">Go to %1$s</string>
+    <string name="search_recent">Recent searches</string>
+    <string name="search_clear_recent">Clear</string>
+    <string name="search_empty_title">Find any verse</string>
+    <string name="search_empty_body">Type a word such as “peace”, or a reference such as John 3:16, jn 3 16 or ரோமர் 8:28.</string>
+    <plurals name="search_count">
+        <item quantity="one">%1$d verse</item>
+        <item quantity="other">%1$d verses</item>
+    </plurals>
+    <string name="search_count_limited">Showing the first %1$d of %2$d verses. Add a word or a filter to narrow them.</string>
+    <string name="search_none">No verses contain “%1$s” in %2$s.</string>
+</resources>

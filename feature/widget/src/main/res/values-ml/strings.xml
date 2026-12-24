@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">ഇന്ന് ബൈബിളിൽ</string>
+    <string name="widget_description">ഇന്നത്തെ വാക്യവും നിങ്ങളുടെ പദ്ധതിയിലെ ഇന്നത്തെ വായനയും</string>
+    <string name="widget_verse_of_day">ഇന്നത്തെ വാക്യം</string>
+    <string name="widget_plans">വായനാ പദ്ധതികൾ</string>
+    <string name="widget_no_plan">ഇന്നത്തെ വായന ഇവിടെ കാണാൻ ഒരു പദ്ധതി തുടങ്ങുക</string>
+    <string name="widget_plan_day">ദിവസം %1$d / %2$d · %3$s</string>
+    <string name="widget_plan_done">ദിവസം %1$d / %2$d കഴിഞ്ഞു · അടുത്തത് %3$s</string>
+    <string name="widget_plan_done_description">ഇന്നത്തെ വായന കഴിഞ്ഞു</string>
+</resources>

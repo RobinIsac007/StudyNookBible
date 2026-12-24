@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">இன்று வேதாகமத்தில்</string>
+    <string name="widget_description">இன்றைய வசனமும் உங்கள் திட்டத்தின் இன்றைய வாசிப்பும்</string>
+    <string name="widget_verse_of_day">இன்றைய வசனம்</string>
+    <string name="widget_plans">வாசிப்புத் திட்டங்கள்</string>
+    <string name="widget_no_plan">இன்றைய வாசிப்பை இங்கே காண ஒரு திட்டத்தைத் தொடங்குங்கள்</string>
+    <string name="widget_plan_day">நாள் %1$d / %2$d · %3$s</string>
+    <string name="widget_plan_done">நாள் %1$d / %2$d முடிந்தது · அடுத்து %3$s</string>
+    <string name="widget_plan_done_description">இன்றைய வாசிப்பு முடிந்தது</string>
+</resources>

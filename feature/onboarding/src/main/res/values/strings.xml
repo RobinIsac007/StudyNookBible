@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_bible_title">Welcome to Study Nook Bible</string>
+    <string name="onboarding_bible_body">Which Bible would you like to read? Every one here works offline.</string>
+    <string name="onboarding_bible_note">You can switch at any time, or read two side by side, from the edition button in the reader.</string>
+    <string name="onboarding_comfort_title">Make it easy to read</string>
+    <string name="onboarding_comfort_body">Choose a look and a text size. You can change both later in Settings.</string>
+    <string name="onboarding_text_size">Text size</string>
+    <string name="onboarding_theme_system">System</string>
+    <string name="onboarding_theme_light">Light</string>
+    <string name="onboarding_theme_sepia">Sepia</string>
+    <string name="onboarding_theme_dark">Dark</string>
+    <string name="onboarding_habit_title">A little every day</string>
+    <string name="onboarding_habit_body">A reading plan guides you through the Bible a few chapters at a time. A reminder helps you keep going.</string>
+    <string name="onboarding_reminder">Daily reminder</string>
+    <string name="onboarding_reminder_at">Every day at %1$s</string>
+    <string name="onboarding_reminder_off">Off</string>
+    <string name="onboarding_change_time">Change time</string>
+    <string name="onboarding_habit_note">Change the days or turn it off any time in Settings.</string>
+    <string name="onboarding_choose_plan">Choose a reading plan</string>
+    <string name="onboarding_start_reading">Start reading</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_back">Back</string>
+</resources>

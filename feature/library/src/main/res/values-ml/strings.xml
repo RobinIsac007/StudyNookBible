@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">ലൈബ്രറി</string>
+    <string name="library_highlights">ഹൈലൈറ്റുകൾ</string>
+    <string name="library_bookmarks">ബുക്ക്മാർക്കുകൾ</string>
+    <string name="library_notes">കുറിപ്പുകൾ</string>
+    <string name="library_all_colours">എല്ലാം</string>
+    <string name="library_colour">ഹൈലൈറ്റ് നിറം</string>
+    <string name="library_delete">ഇല്ലാതാക്കുക</string>
+    <string name="library_undo">പഴയപടിയാക്കുക</string>
+    <string name="library_highlight_removed">ഹൈലൈറ്റ് നീക്കി</string>
+    <string name="library_bookmark_removed">ബുക്ക്മാർക്ക് നീക്കി</string>
+    <string name="library_note_deleted">കുറിപ്പ് ഇല്ലാതാക്കി</string>
+    <string name="library_empty_highlights">ഇതുവരെ ഹൈലൈറ്റുകൾ ഇല്ല. വായിക്കുമ്പോൾ ഒരു വാക്യം തൊട്ട് നിറം തിരഞ്ഞെടുക്കുക.</string>
+    <string name="library_empty_bookmarks">ഇതുവരെ ബുക്ക്മാർക്കുകൾ ഇല്ല. വായിക്കുമ്പോൾ ഒരു വാക്യം തൊട്ട് ബുക്ക്മാർക്ക് അമർത്തുക.</string>
+    <string name="library_empty_notes">ഇതുവരെ കുറിപ്പുകൾ ഇല്ല. വായിക്കുമ്പോൾ ഒരു വാക്യം തൊട്ട് കുറിപ്പ് അമർത്തുക.</string>
+    <string name="note_new">പുതിയ കുറിപ്പ്</string>
+    <string name="note_edit">കുറിപ്പ്</string>
+    <string name="note_done">കഴിഞ്ഞു</string>
+    <string name="note_open_passage">ഈ ഭാഗം വായിക്കുക →</string>
+    <string name="note_title_hint">തലക്കെട്ട്</string>
+    <string name="note_body_hint">ഇതിൽ നിങ്ങളെ സ്പർശിച്ചത് എന്താണ്?</string>
+    <string name="note_delete_title">ഈ കുറിപ്പ് ഇല്ലാതാക്കണോ?</string>
+    <string name="note_delete_body">ഈ കുറിപ്പ് ഈ ഉപകരണത്തിൽനിന്ന് നീക്കം ചെയ്യും.</string>
+    <string name="note_keep">സൂക്ഷിക്കുക</string>
+    <string name="history_title">വായനാ ചരിത്രം</string>
+    <string name="history_empty">നിങ്ങൾ വായിക്കുന്ന അദ്ധ്യായങ്ങൾ ഇവിടെ കാണാം.</string>
+    <string name="history_today">ഇന്ന്</string>
+    <string name="history_yesterday">ഇന്നലെ</string>
+</resources>

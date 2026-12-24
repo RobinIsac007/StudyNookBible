@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_hint">വാക്കുകളോ വാക്യസൂചനയോ തിരയുക</string>
+    <string name="search_clear">തിരയൽ മായ്ക്കുക</string>
+    <string name="search_all">മുഴുവൻ ബൈബിൾ</string>
+    <string name="search_old">പഴയനിയമം</string>
+    <string name="search_new">പുതിയനിയമം</string>
+    <string name="search_go_to">%1$s-ലേക്ക് പോകുക</string>
+    <string name="search_recent">സമീപകാല തിരയലുകൾ</string>
+    <string name="search_clear_recent">മായ്ക്കുക</string>
+    <string name="search_empty_title">ഏത് വാക്യവും കണ്ടെത്തുക</string>
+    <string name="search_empty_body">“സമാധാനം” പോലെ ഒരു വാക്കോ, John 3:16, jn 3 16, റോമർ 8:28 പോലെ ഒരു സൂചനയോ നൽകുക.</string>
+    <plurals name="search_count">
+        <item quantity="one">%1$d വാക്യം</item>
+        <item quantity="other">%1$d വാക്യങ്ങൾ</item>
+    </plurals>
+    <string name="search_count_limited">%2$d വാക്യങ്ങളിൽ ആദ്യത്തെ %1$d കാണിക്കുന്നു. ചുരുക്കാൻ ഒരു വാക്കോ ഫിൽട്ടറോ ചേർക്കുക.</string>
+    <string name="search_none">%2$s-ൽ “%1$s” ഉള്ള വാക്യം ഇല്ല.</string>
+</resources>

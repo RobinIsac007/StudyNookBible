@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">Library</string>
+    <string name="library_highlights">Highlights</string>
+    <string name="library_bookmarks">Bookmarks</string>
+    <string name="library_notes">Notes</string>
+    <string name="library_all_colours">All</string>
+    <string name="library_colour">Highlight colour</string>
+    <string name="library_delete">Delete</string>
+    <string name="library_undo">Undo</string>
+    <string name="library_highlight_removed">Highlight removed</string>
+    <string name="library_bookmark_removed">Bookmark removed</string>
+    <string name="library_note_deleted">Note deleted</string>
+    <string name="library_empty_highlights">No highlights yet. Tap a verse while reading and pick a colour.</string>
+    <string name="library_empty_bookmarks">No bookmarks yet. Tap a verse while reading, then Bookmark.</string>
+    <string name="library_empty_notes">No notes yet. Tap a verse while reading, then Note.</string>
+
+    <string name="note_new">New note</string>
+    <string name="note_edit">Note</string>
+    <string name="note_done">Done</string>
+    <string name="note_open_passage">Read this passage →</string>
+    <string name="note_title_hint">Title</string>
+    <string name="note_body_hint">What stands out to you here?</string>
+    <string name="note_delete_title">Delete this note?</string>
+    <string name="note_delete_body">The note will be removed from this device.</string>
+    <string name="note_keep">Keep</string>
+
+    <string name="history_title">Reading history</string>
+    <string name="history_empty">Chapters you read will appear here.</string>
+    <string name="history_today">Today</string>
+    <string name="history_yesterday">Yesterday</string>
+</resources>

@@ -29,6 +29,28 @@ Source and official downloads: https://ebible.org/engwebp/ and https://ebible.or
 
 Source edition: 2020 stable text. The source USFM is retained in `data-sources/engwebp_usfm.zip`.
 
+## English: World English Bible (Catholic Edition)
+
+eBible.org dedicates the World English Bible text to the public domain. “World English Bible” is its trademark and applies to the unchanged wording. The app imports the verse text from the official USFX release, excluding footnotes, cross references, and layout markup.
+
+The Catholic edition contains 73 books, including the Greek editions of Esther and Daniel. The app preserves their source references separately from the Hebrew-based editions used by the other bundled translations.
+
+Official source and rights notice are available at https://ebible.org/eng-web-c/copyright.htm. The official archive is retained at `data-sources/eng-web-c_usfx.zip` with SHA-256 `595c5fe0d9aa27ce59b424828f96d7fcb25a752cdbd76228b6b9936af9308a00`.
+
+## English: Douay–Rheims American Edition (1899)
+
+The complete 73-book English Catholic edition was translated from the Latin Vulgate by the English College, Douai. eBible.org distributes this text as public domain. BibleApp preserves the source chapter and verse numbers and omits presentation markup.
+
+Source and public-domain notice are available at https://ebible.org/engDRA/copyright.htm. The official archive is retained at `data-sources/engDRA_usfx.zip` with SHA-256 `4381661519aa3cd2c89cd6b4b792d65dfdfe109caf87c0e4c72f68bd0ec72b96`.
+
+## Cross-references: OpenBible.info
+
+Related-verse links come from OpenBible.info's cross-reference data, licensed under a Creative Commons Attribution License (https://www.openbible.info/labs/cross-references/). The app keeps links with at least 3 votes, up to 10 per verse; it contains references only, no Bible text from that site. The download is retained at `data-sources/openbible_cross_references.zip` with SHA-256 `eb555c29fd4e27c1c6bde5c8271a20147e834ba9dcdba93101ae8b36aca49192`.
+
+## Online Catholic editions
+
+Tamil Thiruviviliam and Malayalam POC Bible are available through the online readers linked from Profile. Their Scripture text is not bundled in the database. The offline Tamil Old Version and Malayalam Sathyavedapusthakam editions have the 66-book canon.
+
 ## Optional offline model
 
 Gemma 4 E2B is downloaded by the user directly from https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm under Apache 2.0. The app does not bundle model weights or send Bible questions to a hosted inference service. The one-time model download requires internet access.
@@ -38,6 +60,7 @@ Gemma 4 E2B is downloaded by the user directly from https://huggingface.co/liter
 - `data-sources/tamilov_bsi_1957_source.zip` — TFBF's complete 1957 Tamil Old Version repository, including original USFM files and repository notices.
 - `data-sources/engwebp_usfm.zip` — official eBible.org download.
 - `data-sources/mal1910_tfbf_usfm.zip` — TFBF USFM source for Sathyavedapusthakam 1910.
+- `data-sources/openbible_cross_references.zip` — OpenBible.info cross-references (CC BY).
 - `scripts/build_bible_database.py` — local parser and SQLite database generator.
 
 Tamil share cards and credits identify the BSI 1957 edition and TFBF source.

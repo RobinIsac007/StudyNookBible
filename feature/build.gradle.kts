@@ -1,36 +1,17 @@
 plugins {
-    alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.ksp)
+    alias(libs.plugins.studynook.android.library)
+    alias(libs.plugins.studynook.android.compose)
+    alias(libs.plugins.studynook.android.hilt)
 }
 
-android {
-    namespace = "com.studynookbible.feature"
-    compileSdk = 37
-    defaultConfig { minSdk = 26 }
-    buildFeatures { compose = true }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-}
-kotlin { jvmToolchain(17) }
+android { namespace = "com.studynookbible.feature" }
 
 dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:designsystem"))
     implementation(libs.androidx.core.ktx)
-    implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.icons)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.android.lottie.compose)
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.hilt.android)
     implementation(libs.androidx.hilt.navigation.compose)
-    ksp(libs.hilt.compiler)
 }

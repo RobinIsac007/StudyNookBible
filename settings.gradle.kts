@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google()
         mavenCentral()
@@ -15,5 +16,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "BibleApp"
-include(":app", ":feature", ":core:domain", ":core:data", ":core:designsystem", ":core:ai")
+include(":app", ":feature", ":core:domain", ":core:data", ":core:designsystem", ":core:ai", ":core:ui")
+include(":feature:settings", ":feature:plans", ":feature:reader", ":feature:search", ":feature:library", ":feature:onboarding", ":feature:widget", ":feature:assistant")
 

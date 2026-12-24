@@ -1,8 +1,9 @@
 plugins {
-    alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.studynook.android.library)
 }
-android { namespace = "com.studynookbible.core.domain"; compileSdk = 37; defaultConfig { minSdk = 26 } }
-kotlin { jvmToolchain(17) }
-dependencies { implementation(libs.kotlinx.coroutines.android); implementation("javax.inject:javax.inject:1") }
-
+android { namespace = "com.studynookbible.core.domain" }
+dependencies {
+    implementation(libs.kotlinx.coroutines.android)
+    implementation("javax.inject:javax.inject:1")
+    testImplementation(libs.junit)
+}

@@ -1,4 +1,6 @@
 .gradle/
+.gradle-user/
+.gradle-verify/
 **/build/
 local.properties
 .idea/
@@ -6,3 +8,8 @@ local.properties
 captures/
 *.jks
 *.keystore
+.kotlin/
+hs_err_pid*.log
+replay_pid*.log
+__pycache__/
+artifacts/bible_content_csv/

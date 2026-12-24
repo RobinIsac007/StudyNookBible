@@ -9,7 +9,9 @@ Open this folder in Android Studio and sync Gradle. The application ID is `com.s
 ## Phase 1 features
 
 - Offline full-canon Tamil Old Version (BSI 1957), Malayalam Sathyavedapusthakam (1910), and English WEB reading, with book/chapter navigation.
+- All 73 books of Douay–Rheims (1899) are available offline in the Reader. Select English Catholic in Profile → Select Bible, or choose Douay–Rheims in the Reader.
 - Tamil, Malayalam, English, side-by-side, and stacked comparison modes. The app labels a verse without an available counterpart.
+- Profile → Verse research compares a book, chapter, and verse across the bundled editions, including the 73-book World English Bible (Catholic Edition). Tamil Thiruviviliam and Malayalam POC Bible are linked for online reading.
 - Local word/phrase search and direct reference navigation, in either language.
 - Reading position persistence with verse and list scroll offset.
 - Persistent bookmarks and highlights, with a Saved screen.
@@ -26,7 +28,17 @@ The app reads `app/src/main/assets/bible_content.db` while offline. To regenerat
 python scripts/build_bible_database.py
 ```
 
-The Tamil Old Version and Malayalam Sathyavedapusthakam source snapshots, plus the official English WEB archive, are kept in `data-sources/` for reproducibility. The importer retains verse wording while moving USFM verse text to SQLite; source headings, footnotes, and cross references are not shown in Phase 1. Bilingual comparison uses matching book/chapter/verse anchors and explicitly reports missing verse counterparts. Edition mappings should be reviewed against each source before public release.
+The Tamil Old Version and Malayalam Sathyavedapusthakam source snapshots and the official WEB and Douay–Rheims archives are kept in `data-sources/` for reproducibility. The importer moves source verse text to SQLite and omits footnotes, cross references, and presentation markup. Verse research looks up the printed book, chapter, and verse in each edition and reports missing results. Search for `Esther (Greek)` and `Daniel (Greek)` to use the Catholic edition’s references for those books.
+
+### Optional offline Thiruviviliam
+
+Use a publisher-approved, full Catholic Thiruviviliam (1995) USFM ZIP with the files in publication order by filename. The import checks all 73 books and rejects unhandled verse labels, empty or duplicate verses, and missing chapters. The command writes the database and its checksum side by side. Bundle both generated files and record the source and license in CONTENT-LICENSE.md.
+
+```powershell
+python scripts/build_bible_database.py --thiruviviliam-usfm "path/to/approved-thiruviviliam.zip"
+```
+
+Once included, the Tamil Catholic entry in the Profile Bible picker opens the offline reader. Current reading plans retain their existing chapter schedules and progress. Opening a current plan chapter from Thiruviviliam uses Tamil Old Version. A full Thiruviviliam plan needs its own schedule built from that edition’s chapter inventory.
 
 ## Architecture
 

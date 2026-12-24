@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_channel">Reading reminders</string>
+    <string name="reminder_title">Your reading is ready</string>
+    <string name="reminder_text">Open your plan when it works for you.</string>
+    <string name="reminder_snooze">Snooze</string>
+</resources>

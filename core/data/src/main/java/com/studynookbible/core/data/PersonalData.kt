@@ -12,10 +12,12 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import android.content.Context
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.studynookbible.core.domain.AppTheme
 import com.studynookbible.core.domain.PersonalRepository
 import com.studynookbible.core.domain.ReadingPosition
 import com.studynookbible.core.domain.ReadingPreferences
@@ -26,6 +28,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -53,8 +56,18 @@ interface PersonalDao {
     @Query("DELETE FROM reading_position WHERE singletonId=1") suspend fun clearPosition()
 }
 
-@Database(entities = [SavedPassageEntity::class, ReadingPositionEntity::class, NoteEntity::class, PlanEntity::class, HistoryEntity::class, ReminderEntity::class, ProfileEntity::class, JourneyEntity::class, ChallengeEntity::class], version = 3, exportSchema = true)
-abstract class PersonalDatabase : RoomDatabase() { abstract fun dao(): PersonalDao; abstract fun phaseDao(): PhaseDao }
+@Database(entities = [SavedPassageEntity::class, ReadingPositionEntity::class, NoteEntity::class, PlanEntity::class, PlanChapterEntity::class, HistoryEntity::class, ReminderEntity::class, ProfileEntity::class, JourneyEntity::class, ChallengeEntity::class], version = 4, exportSchema = true)
+abstract class PersonalDatabase : RoomDatabase() {
+    abstract fun dao(): PersonalDao
+    abstract fun phaseDao(): PhaseDao
+    abstract fun planDao(): PlanDao
+
+    companion object {
+        fun build(context: Context): PersonalDatabase = Room.databaseBuilder(context, PersonalDatabase::class.java, "user_data.db")
+            .addMigrations(PersonalDatabaseMigration.MIGRATION_1_2, PersonalDatabaseMigration.MIGRATION_2_3, PersonalDatabaseMigration.MIGRATION_3_4)
+            .build()
+    }
+}
 
 object PersonalDatabaseMigration {
     val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -73,14 +86,33 @@ object PersonalDatabaseMigration {
             db.execSQL("ALTER TABLE reading_plans ADD COLUMN completedChapters TEXT NOT NULL DEFAULT ''")
         }
     }
+
+    /** Per-chapter progress moves to its own table (with dates); plans gain an edition and a pause date. */
+    val MIGRATION_3_4 = object : Migration(3, 4) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS plan_chapter_progress (planId TEXT NOT NULL, ref TEXT NOT NULL, completedAt TEXT NOT NULL, PRIMARY KEY(planId, ref))")
+            db.query("SELECT id, startDate, completed, sessions, completedChapters FROM reading_plans").use { c ->
+                while (c.moveToNext()) {
+                    legacyCompletedRefs(c.getString(3), c.getString(2), c.getString(4)).forEach { ref ->
+                        db.execSQL("INSERT OR IGNORE INTO plan_chapter_progress (planId, ref, completedAt) VALUES (?, ?, ?)", arrayOf(c.getString(0), ref, c.getString(1)))
+                    }
+                }
+            }
+            db.execSQL("CREATE TABLE reading_plans_new (id TEXT NOT NULL, templateId TEXT NOT NULL, title TEXT NOT NULL, edition TEXT NOT NULL, startDate TEXT NOT NULL, pausedOn TEXT, days TEXT NOT NULL, PRIMARY KEY(id))")
+            db.execSQL("INSERT INTO reading_plans_new SELECT id, templateId, title, 'engwebp', startDate, CASE WHEN paused != 0 THEN date('now', 'localtime') END, sessions FROM reading_plans")
+            db.execSQL("DROP TABLE reading_plans")
+            db.execSQL("ALTER TABLE reading_plans_new RENAME TO reading_plans")
+        }
+    }
 }
 
 @Module
 @InstallIn(SingletonComponent::class)
 object PersonalDataModule {
-    @Provides @Singleton fun db(@ApplicationContext context: Context): PersonalDatabase = Room.databaseBuilder(context, PersonalDatabase::class.java, "user_data.db").addMigrations(PersonalDatabaseMigration.MIGRATION_1_2, PersonalDatabaseMigration.MIGRATION_2_3).build()
+    @Provides @Singleton fun db(@ApplicationContext context: Context): PersonalDatabase = PersonalDatabase.build(context)
     @Provides fun dao(db: PersonalDatabase): PersonalDao = db.dao()
     @Provides fun phaseDao(db: PersonalDatabase): PhaseDao = db.phaseDao()
+    @Provides fun planDao(db: PersonalDatabase): PlanDao = db.planDao()
 }
 
 @Singleton
@@ -96,17 +128,57 @@ class RoomPersonalRepository @Inject constructor(private val dao: PersonalDao, @
         val id = "$translationId:$bookId:$chapter:$verse:highlight"
         writes.launch { if (color == null) dao.delete(id) else dao.put(SavedPassageEntity(id,translationId,bookId,chapter,verse,"highlight",color,System.currentTimeMillis())) }
     }
+    override suspend fun deleteSaved(id: String) = dao.delete(id)
+    override suspend fun restoreSaved(item: SavedPassage) =
+        dao.put(SavedPassageEntity(item.id, item.translationId, item.bookId, item.chapter, item.verse, item.kind, item.color, item.createdAt))
     override suspend fun saveReadingPosition(position: ReadingPosition) = dao.position(ReadingPositionEntity(1,position.translationId,position.bookId,position.chapter,position.verse,position.scrollOffset))
     override fun preferences(): Flow<ReadingPreferences> = context.settingsStore.data.map { p ->
-        ReadingPreferences(p[THEME] ?: "light", p[FONT_SIZE] ?: 20, p[LINE_SPACING] ?: 8)
+        ReadingPreferences(
+            theme = AppTheme.fromKey(p[THEME]),
+            fontSize = p[FONT_SIZE] ?: 20,
+            lineSpacing = p[LINE_SPACING] ?: 8,
+            parallel = p[PARALLEL]?.split(',')?.filter { it.isNotBlank() }.orEmpty(),
+            parallelColumns = p[PARALLEL_COLUMNS] ?: false,
+        )
     }
     override suspend fun savePreferences(preferences: ReadingPreferences) {
-        context.settingsStore.edit { p -> p[THEME] = preferences.theme; p[FONT_SIZE] = preferences.fontSize; p[LINE_SPACING] = preferences.lineSpacing }
+        context.settingsStore.edit { p ->
+            p[THEME] = preferences.theme.key
+            p[FONT_SIZE] = preferences.fontSize
+            p[LINE_SPACING] = preferences.lineSpacing
+            p[PARALLEL] = preferences.parallel.joinToString(",")
+            p[PARALLEL_COLUMNS] = preferences.parallelColumns
+        }
+    }
+
+    override fun recentSearches(): Flow<List<String>> = context.settingsStore.data.map { p ->
+        p[RECENT_SEARCHES]?.split('\n')?.filter(String::isNotBlank).orEmpty()
+    }
+    override suspend fun addRecentSearch(query: String) {
+        val text = query.trim().takeIf(String::isNotEmpty) ?: return
+        context.settingsStore.edit { p ->
+            val kept = p[RECENT_SEARCHES]?.split('\n').orEmpty().filter { it.isNotBlank() && !it.equals(text, ignoreCase = true) }
+            p[RECENT_SEARCHES] = (listOf(text) + kept).take(RECENT_LIMIT).joinToString("\n")
+        }
+    }
+    override suspend fun clearRecentSearches() {
+        context.settingsStore.edit { it.remove(RECENT_SEARCHES) }
+    }
+
+    override fun isOnboarded(): Flow<Boolean> =
+        combine(context.settingsStore.data, dao.position()) { p, position -> p[ONBOARDED] == true || position != null }
+    override suspend fun finishOnboarding() {
+        context.settingsStore.edit { it[ONBOARDED] = true }
     }
 
     private companion object {
+        const val RECENT_LIMIT = 8
+        val ONBOARDED = booleanPreferencesKey("onboarded")
+        val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
         val THEME = stringPreferencesKey("theme")
         val FONT_SIZE = intPreferencesKey("font_size")
         val LINE_SPACING = intPreferencesKey("line_spacing")
+        val PARALLEL = stringPreferencesKey("parallel_editions")
+        val PARALLEL_COLUMNS = booleanPreferencesKey("parallel_columns")
     }
 }

@@ -9,7 +9,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
-import androidx.room.Room
 import com.studynookbible.core.domain.ReminderController
 import com.studynookbible.core.domain.ReminderSettings
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -62,7 +61,7 @@ class ReadingReminderReceiver : BroadcastReceiver() {
             val pending = goAsync()
             CoroutineScope(SupervisorJob()+Dispatchers.IO).launch {
                 try {
-                    val db = Room.databaseBuilder(context,PersonalDatabase::class.java,"user_data.db").addMigrations(PersonalDatabaseMigration.MIGRATION_1_2, PersonalDatabaseMigration.MIGRATION_2_3).build()
+                    val db = PersonalDatabase.build(context)
                     ReminderScheduler.schedule(context,db.phaseDao().reminder().first()?.let { ReminderSettings(it.enabled,it.hour,it.minute,it.daysMask,it.snoozeMinutes) } ?: ReminderSettings())
                     db.close()
                 } finally { pending.finish() }
@@ -70,14 +69,15 @@ class ReadingReminderReceiver : BroadcastReceiver() {
             return
         }
         val manager=context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (Build.VERSION.SDK_INT>=26) manager.createNotificationChannel(NotificationChannel("reading_reminders","Reading reminders",NotificationManager.IMPORTANCE_DEFAULT))
-        val open=PendingIntent.getActivity(context,8103,Intent().setClassName(context.packageName,context.packageName+".MainActivity").putExtra("open_plans",true),PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val words=AndroidAppLanguage.wrap(context)
+        if (Build.VERSION.SDK_INT>=26) manager.createNotificationChannel(NotificationChannel("reading_reminders",words.getString(R.string.reminder_channel),NotificationManager.IMPORTANCE_DEFAULT))
+        val open=PendingIntent.getActivity(context,8103,Intent().setClassName(context.packageName,context.packageName+".MainActivity").putExtra(com.studynookbible.core.domain.LaunchExtras.OPEN_PLANS,true),PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val snooze=PendingIntent.getBroadcast(context,8104,Intent(context,ReadingReminderReceiver::class.java).setAction(ReminderScheduler.ACTION_SNOOZE),PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val notification=NotificationCompat.Builder(context,"reading_reminders").setSmallIcon(android.R.drawable.ic_menu_today).setContentTitle("Your reading is ready").setContentText("Open your plan when it works for you.").setContentIntent(open).addAction(0,"Snooze",snooze).setAutoCancel(true).setPriority(NotificationCompat.PRIORITY_DEFAULT).build()
+        val notification=NotificationCompat.Builder(context,"reading_reminders").setSmallIcon(android.R.drawable.ic_menu_today).setContentTitle(words.getString(R.string.reminder_title)).setContentText(words.getString(R.string.reminder_text)).setContentIntent(open).addAction(0,words.getString(R.string.reminder_snooze),snooze).setAutoCancel(true).setPriority(NotificationCompat.PRIORITY_DEFAULT).build()
         manager.notify(8102,notification)
         val pending=goAsync()
         CoroutineScope(SupervisorJob()+Dispatchers.IO).launch {
-            try { val db=Room.databaseBuilder(context,PersonalDatabase::class.java,"user_data.db").addMigrations(PersonalDatabaseMigration.MIGRATION_1_2, PersonalDatabaseMigration.MIGRATION_2_3).build(); ReminderScheduler.schedule(context,db.phaseDao().reminder().first()?.let { ReminderSettings(it.enabled,it.hour,it.minute,it.daysMask,it.snoozeMinutes) } ?: ReminderSettings()); db.close() } finally { pending.finish() }
+            try { val db=PersonalDatabase.build(context); ReminderScheduler.schedule(context,db.phaseDao().reminder().first()?.let { ReminderSettings(it.enabled,it.hour,it.minute,it.daysMask,it.snoozeMinutes) } ?: ReminderSettings()); db.close() } finally { pending.finish() }
         }
     }
 }

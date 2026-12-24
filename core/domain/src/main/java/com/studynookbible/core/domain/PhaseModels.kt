@@ -2,11 +2,6 @@ package com.studynookbible.core.domain
 
 import kotlinx.coroutines.flow.Flow
 
-data class PlanTemplate(val id: String, val title: String, val description: String, val durationDays: Int, val coverage: String, val sessions: List<String>)
-data class PlanProgress(val id: String, val templateId: String, val title: String, val startDate: String, val paused: Boolean, val completed: Set<Int>, val sessions: List<String>, val completedChapters: Set<String> = emptySet()) {
-    fun allPassageRefs(): Set<String> = sessions.flatMap { it.split('|').filter(String::isNotBlank) }.toSet()
-    fun completedPassageRefs(): Set<String> = completedChapters + completed.flatMap { sessions.getOrNull(it)?.split('|')?.filter(String::isNotBlank).orEmpty() }
-}
 data class UserNote(val id: String, val translationId: String, val bookId: String, val chapter: Int, val verse: Int, val title: String, val body: String, val tags: String, val updatedAt: Long)
 data class DailyPassage(val dayKey: String, val translationId: String, val bookId: String, val chapter: Int, val verse: Int, val theme: String)
 data class ReadingHistoryEntry(val id: String, val translationId: String, val bookId: String, val chapter: Int, val verse: Int, val readAt: Long)
@@ -16,15 +11,11 @@ data class JourneyTemplate(val id: String, val title: String, val theme: String,
 data class JourneyEntry(val id: String, val templateId: String, val action: String, val reflection: String, val createdAt: Long, val followUpDays: Int)
 data class StoryChallenge(val id: String, val title: String, val reference: String, val prompt: String, val options: List<String>, val correctIndex: Int, val feedback: String, val reward: String)
 data class ModelPackageInfo(val installed: Boolean, val name: String = "", val version: String = "", val sizeBytes: Long = 0, val sha256: String = "", val status: String = "Unavailable")
-data class Explanation(val passageText: String, val reviewedContext: String, val aiText: String?, val references: List<String> = emptyList())
 
 interface PhaseRepository {
     fun notes(): Flow<List<UserNote>>
     suspend fun saveNote(note: UserNote)
     suspend fun deleteNote(id: String)
-    suspend fun savePlan(plan: PlanProgress)
-    fun plans(): Flow<List<PlanProgress>>
-    suspend fun updatePlan(plan: PlanProgress)
     suspend fun recordHistory(entry: ReadingHistoryEntry)
     fun history(): Flow<List<ReadingHistoryEntry>>
     suspend fun setReminder(settings: ReminderSettings)
@@ -41,4 +32,4 @@ interface PhaseRepository {
 }
 data class RestoreSummary(val notes: Int, val plans: Int, val bookmarks: Int, val journeys: Int, val challenges: Int)
 
-interface ReminderController { fun schedule(settings: ReminderSettings) }
+fun interface ReminderController { fun schedule(settings: ReminderSettings) }

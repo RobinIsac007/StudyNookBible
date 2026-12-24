@@ -19,15 +19,26 @@ import java.net.URL
 import java.security.MessageDigest
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 @Singleton
 class LiteRtExplanationEngine @Inject constructor(@ApplicationContext private val context: Context) : ExplanationEngine {
     private val modelFile get() = File(context.filesDir, "offline-study.litertlm")
+    /** The loaded model, kept between prompts because loading it takes several seconds. */
+    private var loaded: Engine? = null
+    private val lock = Mutex()
+    private val releases = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     override fun isModelInstalled() = modelFile.isFile && modelFile.length() > 0
 
     override fun modelStatus(): String {
@@ -84,6 +95,7 @@ class LiteRtExplanationEngine @Inject constructor(@ApplicationContext private va
             Engine(EngineConfig(modelPath=temp.absolutePath,backend=Backend.CPU(),cacheDir=context.cacheDir.absolutePath)).use { it.initialize() }
             currentCoroutineContext().ensureActive()
             previous.delete()
+            release()
             if(modelFile.exists()) check(modelFile.renameTo(previous)) { "Could not preserve the current model" }
             if(!temp.renameTo(modelFile)) {
                 if(previous.exists()) previous.renameTo(modelFile)
@@ -100,25 +112,36 @@ class LiteRtExplanationEngine @Inject constructor(@ApplicationContext private va
     }
 
     override suspend fun removeModel() = withContext(Dispatchers.IO) {
+        release()
         modelFile.delete()
         context.getSharedPreferences("offline_model",Context.MODE_PRIVATE).edit().clear().apply()
     }
 
-    override suspend fun explain(passageText: String, language: String): String = withContext(Dispatchers.IO) {
+    override fun generate(prompt: String): Flow<String> = flow {
         check(isModelInstalled()) { "Download or import a compatible offline model first" }
-        val result=StringBuilder()
-        Engine(EngineConfig(modelPath=modelFile.absolutePath,backend=Backend.CPU(),cacheDir=context.cacheDir.absolutePath)).use { engine ->
-            engine.initialize()
-            currentCoroutineContext().ensureActive()
+        val reply = StringBuilder()
+        // One prompt at a time; the lock also keeps release() from closing the model mid-reply.
+        lock.withLock {
+            val engine = loaded ?: Engine(config()).also { it.initialize(); loaded = it }
             engine.createConversation().use { conversation ->
-                conversation.sendMessageAsync(passageText).collect { message ->
-                    currentCoroutineContext().ensureActive()
-                    message.contents.contents.filterIsInstance<Content.Text>().forEach { result.append(it.text) }
+                conversation.sendMessageAsync(prompt).collect { message ->
+                    message.contents.contents.filterIsInstance<Content.Text>().forEach { reply.append(it.text) }
+                    emit(reply.toString())
                 }
             }
         }
-        result.toString().take(3000)
+    }.flowOn(Dispatchers.IO)
+
+    override fun release() {
+        releases.launch {
+            lock.withLock {
+                loaded?.close()
+                loaded = null
+            }
+        }
     }
+
+    private fun config() = EngineConfig(modelPath = modelFile.absolutePath, backend = Backend.CPU(), cacheDir = context.cacheDir.absolutePath)
 
     companion object {
         const val RECOMMENDED_MODEL_URL = "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm?download=true"

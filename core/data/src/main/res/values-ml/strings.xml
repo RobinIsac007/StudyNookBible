@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_channel">വായനാ ഓർമ്മപ്പെടുത്തലുകൾ</string>
+    <string name="reminder_title">നിങ്ങളുടെ വായന തയ്യാർ</string>
+    <string name="reminder_text">സൗകര്യമുള്ളപ്പോൾ പദ്ധതി തുറക്കുക.</string>
+    <string name="reminder_snooze">പിന്നീട് ഓർമ്മിപ്പിക്കുക</string>
+</resources>

@@ -98,11 +98,14 @@
         <item quantity="one">%d நாள்</item>
         <item quantity="other">%d நாட்கள்</item>
     </plurals>
-    <string name="setup_per_day">நாளுக்குச் சுமார் %1$s அதிகாரங்கள் · %2$d அதிகாரங்கள்</string>
     <string name="setup_name">திட்டத்தின் பெயர்</string>
     <string name="setup_start">தொடக்க நாள்</string>
     <string name="setup_today">இன்று</string>
-    <string name="setup_change">மாற்று</string>
+    <string name="setup_finish_on">%s அன்று முடியும்</string>
+    <string name="setup_per_day_short">நாளுக்கு %s</string>
+    <string name="setup_chapters_total">%d அதிகாரங்கள்</string>
+    <string name="setup_tomorrow">நாளை</string>
+    <string name="setup_pick_date">தேதியைத் தேர்ந்தெடு</string>
     <string name="setup_preview">முதல் நாட்கள்</string>
     <string name="setup_choose_books">குறைந்தது ஒரு புத்தகத்தைத் தேர்வுசெய்யுங்கள்.</string>
     <string name="setup_start_plan">திட்டத்தைத் தொடங்கு</string>

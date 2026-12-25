@@ -103,11 +103,14 @@
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
     </plurals>
-    <string name="setup_per_day">About %1$s chapters a day · %2$d chapters</string>
     <string name="setup_name">Plan name</string>
     <string name="setup_start">Start date</string>
     <string name="setup_today">Today</string>
-    <string name="setup_change">Change</string>
+    <string name="setup_finish_on">Finishes %s</string>
+    <string name="setup_per_day_short">%s a day</string>
+    <string name="setup_chapters_total">%d chapters</string>
+    <string name="setup_tomorrow">Tomorrow</string>
+    <string name="setup_pick_date">Pick a date</string>
     <string name="setup_preview">First days</string>
     <string name="setup_choose_books">Choose at least one book.</string>
     <string name="setup_start_plan">Start plan</string>

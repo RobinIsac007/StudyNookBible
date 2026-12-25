@@ -98,11 +98,14 @@
         <item quantity="one">%d ദിവസം</item>
         <item quantity="other">%d ദിവസം</item>
     </plurals>
-    <string name="setup_per_day">ദിവസം ഏകദേശം %1$s അദ്ധ്യായങ്ങൾ · %2$d അദ്ധ്യായങ്ങൾ</string>
     <string name="setup_name">പദ്ധതിയുടെ പേര്</string>
     <string name="setup_start">തുടങ്ങുന്ന തീയതി</string>
     <string name="setup_today">ഇന്ന്</string>
-    <string name="setup_change">മാറ്റുക</string>
+    <string name="setup_finish_on">%s-ന് പൂർത്തിയാകും</string>
+    <string name="setup_per_day_short">ദിവസം %s</string>
+    <string name="setup_chapters_total">%d അദ്ധ്യായങ്ങൾ</string>
+    <string name="setup_tomorrow">നാളെ</string>
+    <string name="setup_pick_date">തീയതി തിരഞ്ഞെടുക്കുക</string>
     <string name="setup_preview">ആദ്യ ദിവസങ്ങൾ</string>
     <string name="setup_choose_books">കുറഞ്ഞത് ഒരു പുസ്തകം തിരഞ്ഞെടുക്കുക.</string>
     <string name="setup_start_plan">പദ്ധതി തുടങ്ങുക</string>

@@ -2,6 +2,14 @@ package com.studynookbible.feature.plans.setup
 
 import com.studynookbible.core.designsystem.readableWidth
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.studynookbible.core.designsystem.CardPattern
+import com.studynookbible.core.designsystem.cardPattern
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -58,12 +66,17 @@ internal fun PlanSetupScreen(state: PlanSetupState, onIntent: (PlanSetupIntent) 
     val title = if (state.isCustom) stringResource(R.string.setup_title_custom) else stringResource(templateTitle(state.templateId))
     val defaultName = defaultName(state.selectedBooks)
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        AppTopBar(title, onBack)
+        AppTopBar(stringResource(if (state.isCustom) R.string.plans_create_title else R.string.plans_start_new), onBack)
         if (state.isLoading) return@Column
         Column(
-            Modifier.weight(1f).readableWidth().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l),
+            Modifier.weight(1f).readableWidth().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l).padding(bottom = Spacing.l),
             verticalArrangement = Arrangement.spacedBy(Spacing.l),
         ) {
+            SummaryCard(
+                name = if (state.isCustom) state.name.ifBlank { defaultName } else title,
+                description = if (state.isCustom) null else stringResource(templateDescription(state.templateId)),
+                state = state,
+            )
             if (state.isCustom) {
                 OutlinedTextField(
                     value = state.name,
@@ -71,6 +84,7 @@ internal fun PlanSetupScreen(state: PlanSetupState, onIntent: (PlanSetupIntent) 
                     label = { Text(stringResource(R.string.setup_name)) },
                     placeholder = { Text(defaultName) },
                     singleLine = true,
+                    shape = MaterialTheme.shapes.large,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Section(stringResource(R.string.setup_canon)) {
@@ -78,44 +92,71 @@ internal fun PlanSetupScreen(state: PlanSetupState, onIntent: (PlanSetupIntent) 
                     if (state.catholic) Text(stringResource(R.string.setup_catholic_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Section(stringResource(R.string.setup_books)) { BookPicker(state, onIntent) }
-                Section(stringResource(R.string.setup_length)) {
-                    Text(pluralStringResource(R.plurals.setup_days, state.days, state.days), style = MaterialTheme.typography.titleMedium)
-                    Slider(
-                        value = state.days.toFloat(),
-                        onValueChange = { onIntent(PlanSetupIntent.SetDays(it.roundToInt())) },
-                        valueRange = 7f..365f,
-                    )
-                    PerDay(state)
-                }
-            } else {
-                Text(stringResource(templateDescription(state.templateId)), style = MaterialTheme.typography.bodyLarge)
-                Section(stringResource(R.string.setup_length)) {
-                    Text(pluralStringResource(R.plurals.setup_days, state.days, state.days), style = MaterialTheme.typography.titleMedium)
-                    PerDay(state)
-                }
+                Section(stringResource(R.string.setup_length)) { LengthPicker(state.days) { onIntent(PlanSetupIntent.SetDays(it)) } }
             }
             Section(stringResource(R.string.setup_start)) { StartDatePicker(state.startDate) { onIntent(PlanSetupIntent.SetStartDate(it)) } }
-            if (state.preview.isNotEmpty()) Section(stringResource(R.string.setup_preview)) {
-                state.preview.forEachIndexed { index, reading ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                        Text(stringResource(R.string.plan_day, index + 1), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                        Text(reading, style = MaterialTheme.typography.bodyMedium)
-                    }
-                }
-            }
+            if (state.preview.isNotEmpty()) Section(stringResource(R.string.setup_preview)) { Preview(state.preview) }
         }
         Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = Spacing.xs) {
             Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                if (state.chapterCount == 0) Text(stringResource(R.string.setup_choose_books), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    if (state.chapterCount == 0) stringResource(R.string.setup_choose_books) else stringResource(R.string.setup_finish_on, finishDate(state)),
+                    Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
                 Button(
                     onClick = { onIntent(PlanSetupIntent.Start(if (state.isCustom) state.name.ifBlank { defaultName } else title)) },
                     enabled = state.canStart,
-                    modifier = Modifier.fillMaxWidth(),
-                ) { Text(stringResource(R.string.setup_start_plan)) }
+                    modifier = Modifier.fillMaxWidth().height(52.dp),
+                ) { Text(stringResource(R.string.setup_start_plan), style = MaterialTheme.typography.titleSmall) }
             }
         }
     }
 }
+
+/** The plan at a glance, kept current as the choices below change: its name, length, pace and size. */
+@Composable
+private fun SummaryCard(name: String, description: String?, state: PlanSetupState) {
+    val ink = MaterialTheme.colorScheme.onPrimaryContainer
+    Surface(color = MaterialTheme.colorScheme.primaryContainer, contentColor = ink, shape = MaterialTheme.shapes.extraLarge) {
+        Column(
+            Modifier.fillMaxWidth().cardPattern(CardPattern.Waves, ink.copy(alpha = .3f), animate = true).padding(Spacing.l),
+            verticalArrangement = Arrangement.spacedBy(Spacing.s),
+        ) {
+            Text(name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+            if (description != null) Text(description, style = MaterialTheme.typography.bodyMedium, color = ink.copy(alpha = .8f))
+            Row(Modifier.fillMaxWidth().padding(top = Spacing.s), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                Stat(pluralStringResource(R.plurals.setup_days, state.days, state.days), Modifier.weight(1f))
+                if (state.chapterCount > 0) {
+                    Stat(stringResource(R.string.setup_per_day_short, "%.1f".format(perDay(state))), Modifier.weight(1f))
+                    Stat(stringResource(R.string.setup_chapters_total, state.chapterCount), Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Stat(text: String, modifier: Modifier = Modifier) {
+    Surface(color = MaterialTheme.colorScheme.surface.copy(alpha = .55f), shape = MaterialTheme.shapes.medium, modifier = modifier) {
+        Text(
+            text,
+            Modifier.padding(horizontal = Spacing.s, vertical = Spacing.m),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+        )
+    }
+}
+
+private fun perDay(state: PlanSetupState) = state.chapterCount.toDouble() / state.days.coerceAtMost(state.chapterCount).coerceAtLeast(1)
+
+@Composable
+private fun finishDate(state: PlanSetupState): String =
+    state.startDate.plusDays(state.days.coerceAtMost(state.chapterCount.coerceAtLeast(1)) - 1L).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
 
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {
@@ -127,15 +168,34 @@ private fun Section(title: String, content: @Composable () -> Unit) {
     }
 }
 
+/** Common lengths one tap away, with the slider for anything between. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PerDay(state: PlanSetupState) {
-    if (state.chapterCount == 0) return
-    val perDay = state.chapterCount.toDouble() / state.days.coerceAtMost(state.chapterCount)
-    Text(
-        stringResource(R.string.setup_per_day, "%.1f".format(perDay), state.chapterCount),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+private fun LengthPicker(days: Int, onChange: (Int) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        listOf(7, 30, 90, 180, 365).forEach { option ->
+            FilterChip(selected = days == option, onClick = { onChange(option) }, label = { Text(pluralStringResource(R.plurals.setup_days, option, option)) })
+        }
+    }
+    Slider(value = days.toFloat(), onValueChange = { onChange(it.roundToInt()) }, valueRange = 7f..365f)
+}
+
+/** The first days as a short timeline, so the pace is felt before starting. */
+@Composable
+private fun Preview(days: List<String>) {
+    days.forEachIndexed { index, reading ->
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = CircleShape, modifier = Modifier.size(32.dp)) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text("${index + 1}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                }
+            }
+            Column {
+                Text(stringResource(R.string.plan_day, index + 1), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(reading, style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+    }
 }
 
 @Composable
@@ -173,18 +233,21 @@ private fun BookPicker(state: PlanSetupState, onIntent: (PlanSetupIntent) -> Uni
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun StartDatePicker(date: LocalDate, onChange: (LocalDate) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     val today = LocalDate.now()
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            if (date == today) stringResource(R.string.setup_today) else date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)),
-            Modifier.weight(1f),
-            style = MaterialTheme.typography.titleMedium,
+    val tomorrow = today.plusDays(1)
+    val picked = date != today && date != tomorrow
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        FilterChip(selected = date == today, onClick = { onChange(today) }, label = { Text(stringResource(R.string.setup_today)) })
+        FilterChip(selected = date == tomorrow, onClick = { onChange(tomorrow) }, label = { Text(stringResource(R.string.setup_tomorrow)) })
+        FilterChip(
+            selected = picked,
+            onClick = { open = true },
+            label = { Text(if (picked) date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)) else stringResource(R.string.setup_pick_date)) },
         )
-        TextButton(onClick = { open = true }) { Text(stringResource(R.string.setup_change)) }
     }
     if (!open) return
     val picker = rememberDatePickerState(

@@ -1,5 +1,13 @@
 package com.studynookbible.feature.reader
 
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import com.studynookbible.core.designsystem.Motion
 import com.studynookbible.core.designsystem.readableWidth
 import com.studynookbible.core.designsystem.ReadableWidth
 import com.studynookbible.core.domain.verseRanges
@@ -102,7 +110,11 @@ internal fun ReaderScreen(
     }
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Column(Modifier.fillMaxSize()) {
-            AnimatedVisibility(chrome || state.selection.isNotEmpty() || state.listening != null) {
+            AnimatedVisibility(
+                chrome || state.selection.isNotEmpty() || state.listening != null,
+                enter = expandVertically(Motion.spring()) + fadeIn(),
+                exit = shrinkVertically(Motion.spring()) + fadeOut(),
+            ) {
                 TopBar(state, onPicker = { sheet = Sheet.Picker }, onEditions = { sheet = Sheet.Editions }, onText = { sheet = Sheet.Text }, onSearch = onSearch, onListen = { onIntent(ReaderIntent.Listen) })
             }
             Box(Modifier.weight(1f).nestedScroll(hideOnScroll)) {
@@ -134,41 +146,57 @@ internal fun ReaderScreen(
     state.card?.let { VerseCardSheet(it, onShareText = { onIntent(ReaderIntent.ShareText) }, onDismiss = { onIntent(ReaderIntent.CloseCard) }) }
 }
 
+/**
+ * The passage large on the left with the edition under it, each opening its own chooser, and round buttons for
+ * search, listening and text settings on the right.
+ */
 @Composable
 private fun TopBar(state: ReaderState, onPicker: () -> Unit, onEditions: () -> Unit, onText: () -> Unit, onSearch: () -> Unit, onListen: () -> Unit) {
     val choosePassage = stringResource(R.string.reader_choose_passage)
     val chooseEdition = stringResource(R.string.reader_choose_edition)
     Row(
-        Modifier.fillMaxWidth().padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+        Modifier.fillMaxWidth().padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Surface(
-            onClick = onPicker,
-            shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            modifier = Modifier.weight(1f, fill = false).semantics { contentDescription = choosePassage },
-        ) {
+        Column(Modifier.weight(1f)) {
+            Row(
+                Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onPicker).semantics { contentDescription = choosePassage }.padding(horizontal = 8.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    state.current?.let { "${state.bookName(it.bookId)} ${it.chapter}" }.orEmpty(),
+                    Modifier.weight(1f, fill = false),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text("  ▾", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            val extra = state.parallel.size.takeIf { it > 0 }?.let { stringResource(R.string.reader_parallel_more, it) }.orEmpty()
             Text(
-                state.current?.let { "${state.bookName(it.bookId)} ${it.chapter}  ▾" }.orEmpty(),
-                Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
+                "${state.edition.title}$extra  ▾",
+                Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onEditions).semantics { contentDescription = chooseEdition }.padding(horizontal = 8.dp, vertical = 2.dp),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onSearch) { Icon(AppIcon.Search, stringResource(R.string.reader_search)) }
-            if (state.listening == null) IconButton(onClick = onListen) { Icon(AppIcon.PlayArrow, stringResource(R.string.reader_listen)) }
-            TextButton(onClick = onEditions, modifier = Modifier.semantics { contentDescription = chooseEdition }) {
-                val extra = state.parallel.size.takeIf { it > 0 }?.let { stringResource(R.string.reader_parallel_more, it) }.orEmpty()
-                Text(state.edition.label + extra, maxLines = 1)
-            }
-            IconButton(onClick = onText) {
-                Text(stringResource(R.string.reader_text_button), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            }
-        }
+        BarButton(onSearch) { Icon(AppIcon.Search, stringResource(R.string.reader_search), Modifier.size(20.dp)) }
+        if (state.listening == null) BarButton(onListen) { Icon(AppIcon.PlayArrow, stringResource(R.string.reader_listen), Modifier.size(22.dp)) }
+        BarButton(onText) { Text(stringResource(R.string.reader_text_button), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold) }
     }
+}
+
+@Composable
+private fun BarButton(onClick: () -> Unit, content: @Composable () -> Unit) {
+    FilledTonalIconButton(
+        onClick = onClick,
+        modifier = Modifier.size(42.dp),
+        colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh, contentColor = MaterialTheme.colorScheme.onSurface),
+    ) { content() }
 }
 
 @Composable

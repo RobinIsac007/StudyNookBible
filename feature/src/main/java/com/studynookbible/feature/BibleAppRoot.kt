@@ -55,6 +55,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -131,16 +135,7 @@ fun BibleAppRoot(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            if (currentTab != null && !wide) NavigationBar(containerColor = MaterialTheme.colorScheme.surface, contentColor = MaterialTheme.colorScheme.onSurface) {
-                tabs.forEach { (tab, icon) ->
-                    NavigationBarItem(
-                        selected = currentTab == tab,
-                        onClick = { openTab(tab) },
-                        icon = { Icon(icon, contentDescription = null) },
-                        label = { Text(stringResource(tab.label), fontSize = 10.sp) },
-                    )
-                }
-            }
+            if (currentTab != null && !wide) AppBottomBar(tabs, currentTab, openTab)
         }
     ) { padding ->
         Row(Modifier.padding(padding)) {
@@ -200,17 +195,17 @@ private fun HomeScreen(
     val dailyLanguage=when(s.mode){ReadingMode.Malayalam->"Sathyavedapusthakam · 1910";ReadingMode.English,ReadingMode.DouayRheims->"World English Bible";else->stringResource(R.string.edition_tamil_ov)}
     val hour=java.time.LocalTime.now().hour
     val greeting=when{firstVisit->R.string.home_welcome_new;hour<12->R.string.home_morning;hour<17->R.string.home_afternoon;else->R.string.home_evening}
-    LazyColumn(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).readableWidth(),contentPadding=PaddingValues(start=18.dp,end=18.dp,top=12.dp,bottom=24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
-        // One line: greeting with the date under it, then language, search and settings.
+    LazyColumn(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).readableWidth(),contentPadding=PaddingValues(start=18.dp,end=18.dp,top=20.dp,bottom=24.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
+        // The date with search and settings on top, the greeting large below it, and the reading language under that.
         item {
-            Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)) {
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(greeting),color=MaterialTheme.colorScheme.onSurface,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold,maxLines=1,overflow=TextOverflow.Ellipsis)
-                    Text(java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("EEEE, MMMM d",LocalConfiguration.current.locales[0])),color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.bodySmall)
+            Column(verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+                    Text(java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("EEEE, MMMM d",LocalConfiguration.current.locales[0])).uppercase(),Modifier.weight(1f),color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.labelMedium,letterSpacing=1.sp)
+                    HeaderButton(AppIcon.Search,stringResource(R.string.home_search),onSearch)
+                    HeaderButton(AppIcon.Settings,stringResource(R.string.settings),onSettings)
                 }
+                Text(stringResource(greeting),color=MaterialTheme.colorScheme.onSurface,style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.SemiBold,maxLines=1,overflow=TextOverflow.Ellipsis)
                 LanguageChip(languageModes,s.mode,vm::setMode)
-                IconButton(onClick=onSearch) { Icon(AppIcon.Search,stringResource(R.string.home_search),tint=MaterialTheme.colorScheme.onSurface) }
-                IconButton(onClick=onSettings) { Icon(AppIcon.Settings,stringResource(R.string.settings),tint=MaterialTheme.colorScheme.onSurface) }
             }
         }
         // Today: where reading left off and the plan's reading, the two things the app is opened for.
@@ -248,6 +243,49 @@ private fun HomeScreen(
                 HomeActionTile(stringResource(R.string.home_library),"saved",onLibrary,Modifier.weight(1f))
             }
         }
+    }
+}
+
+/**
+ * The tabs in a floating rounded bar. The open tab widens into a pill with its name;
+ * the others show only their icon, named for screen readers.
+ */
+@Composable
+private fun AppBottomBar(tabs:List<Pair<AppTab,AppIcon>>,current:AppTab,onOpen:(AppTab)->Unit) {
+    Surface(
+        Modifier.fillMaxWidth().navigationBarsPadding().padding(start=16.dp,end=16.dp,bottom=10.dp),
+        shape=RoundedCornerShape(30.dp),
+        color=MaterialTheme.colorScheme.surfaceContainer,
+        shadowElevation=8.dp,
+        tonalElevation=2.dp,
+    ) {
+        Row(Modifier.padding(horizontal=8.dp,vertical=8.dp).selectableGroup(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
+            tabs.forEach{(tab,icon)->
+                val selected=tab==current
+                val label=stringResource(tab.label)
+                val container by animateColorAsState(if(selected)MaterialTheme.colorScheme.primary else Color.Transparent,label="tab")
+                val content by animateColorAsState(if(selected)MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,label="tabContent")
+                Row(
+                    Modifier.height(48.dp).clip(RoundedCornerShape(50)).background(container)
+                        .selectable(selected=selected,role=Role.Tab,onClick={onOpen(tab)})
+                        .semantics{contentDescription=label}
+                        .animateContentSize()
+                        .padding(horizontal=if(selected)16.dp else 13.dp),
+                    verticalAlignment=Alignment.CenterVertically,
+                    horizontalArrangement=Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(icon,null,tint=content,modifier=Modifier.size(22.dp))
+                    if(selected)Text(label,color=content,style=MaterialTheme.typography.labelLarge,fontWeight=FontWeight.SemiBold,maxLines=1)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeaderButton(icon:AppIcon,label:String,onClick:()->Unit) {
+    Surface(onClick=onClick,shape=CircleShape,color=MaterialTheme.colorScheme.surface,border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant),modifier=Modifier.size(44.dp)) {
+        Box(contentAlignment=Alignment.Center) { Icon(icon,label,tint=MaterialTheme.colorScheme.onSurface,modifier=Modifier.size(22.dp)) }
     }
 }
 

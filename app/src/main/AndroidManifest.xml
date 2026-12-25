@@ -9,6 +9,7 @@
     <application
         android:name=".BibleApplication"
         android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
         android:localeConfig="@xml/locales_config"
         android:label="Study Nook Bible"
         android:icon="@mipmap/ic_launcher"

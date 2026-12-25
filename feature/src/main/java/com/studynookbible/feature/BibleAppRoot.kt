@@ -55,6 +55,22 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.navigation.NavBackStackEntry
+import androidx.compose.ui.unit.IntOffset
+import com.studynookbible.core.designsystem.Motion
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.selection.selectable
@@ -151,7 +167,31 @@ fun BibleAppRoot(
                 }
                 Spacer(Modifier.weight(1f))
             }
-            NavHost(navController = nav, startDestination = "home", modifier = Modifier.weight(1f)) {
+            // Between tabs the screens fade through each other; a screen opened on top slides in, and slides back on
+            // the way out, following the finger during a back swipe.
+            val isTab: (NavDestination) -> Boolean = { featureTab(it) != null || it.route == "home" || it.route == "profile" }
+            fun AnimatedContentTransitionScope<NavBackStackEntry>.tabSwitch() = isTab(initialState.destination) && isTab(targetState.destination)
+            NavHost(
+                navController = nav,
+                startDestination = "home",
+                modifier = Modifier.weight(1f),
+                enterTransition = {
+                    if (tabSwitch()) fadeIn(tween(220, delayMillis = 60)) + scaleIn(initialScale = .96f, animationSpec = tween(280, delayMillis = 60))
+                    else slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Start, Motion.spring<IntOffset>(), initialOffset = { it / 4 }) + fadeIn(tween(200))
+                },
+                exitTransition = {
+                    if (tabSwitch()) fadeOut(tween(90))
+                    else slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Start, Motion.spring<IntOffset>(), targetOffset = { it / 8 }) + fadeOut(tween(200), targetAlpha = .4f)
+                },
+                popEnterTransition = {
+                    if (tabSwitch()) fadeIn(tween(220, delayMillis = 60)) + scaleIn(initialScale = .96f, animationSpec = tween(280, delayMillis = 60))
+                    else slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.End, Motion.spring<IntOffset>(), initialOffset = { it / 8 }) + fadeIn(tween(200), initialAlpha = .4f)
+                },
+                popExitTransition = {
+                    if (tabSwitch()) fadeOut(tween(90))
+                    else slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.End, Motion.spring<IntOffset>(), targetOffset = { it / 4 }) + fadeOut(tween(200))
+                },
+            ) {
                 composable("home") { HomeScreen(state, vm, onReader = { onOpenReader(null, 1, 1, null) }, onSettings = onOpenSettings, onDaily = { nav.navigate("daily") }, planCard = todayPlanCard, onContents = onOpenPicker, onAsk = onOpenAssistant, onLibrary = onOpenLibrary, onSearch = onOpenSearch) }
                 composable("daily") { DailyVerseScreen(onOpenReader = { b, c, v -> onOpenReader(b, c, v, null) }) }
                 composable("profile") {
@@ -252,6 +292,7 @@ private fun HomeScreen(
  */
 @Composable
 private fun AppBottomBar(tabs:List<Pair<AppTab,AppIcon>>,current:AppTab,onOpen:(AppTab)->Unit) {
+    val haptics=LocalHapticFeedback.current
     Surface(
         Modifier.fillMaxWidth().navigationBarsPadding().padding(start=16.dp,end=16.dp,bottom=10.dp),
         shape=RoundedCornerShape(30.dp),
@@ -263,19 +304,23 @@ private fun AppBottomBar(tabs:List<Pair<AppTab,AppIcon>>,current:AppTab,onOpen:(
             tabs.forEach{(tab,icon)->
                 val selected=tab==current
                 val label=stringResource(tab.label)
-                val container by animateColorAsState(if(selected)MaterialTheme.colorScheme.primary else Color.Transparent,label="tab")
-                val content by animateColorAsState(if(selected)MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,label="tabContent")
+                val container by animateColorAsState(if(selected)MaterialTheme.colorScheme.primary else Color.Transparent,Motion.spring(),label="tab")
+                val content by animateColorAsState(if(selected)MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,Motion.spring(),label="tabContent")
+                // The icon gives a small bounce each time its tab is chosen.
+                val bounce=remember{Animatable(1f)}
+                LaunchedEffect(selected){ if(selected){ bounce.snapTo(.8f); bounce.animateTo(1f,spring(dampingRatio=.4f,stiffness=Spring.StiffnessMedium)) } }
                 Row(
                     Modifier.height(48.dp).clip(RoundedCornerShape(50)).background(container)
-                        .selectable(selected=selected,role=Role.Tab,onClick={onOpen(tab)})
+                        .selectable(selected=selected,role=Role.Tab,onClick={ if(!selected)haptics.performHapticFeedback(HapticFeedbackType.SegmentTick); onOpen(tab) })
                         .semantics{contentDescription=label}
-                        .animateContentSize()
+                        .animateContentSize(Motion.spring())
                         .padding(horizontal=if(selected)16.dp else 13.dp),
                     verticalAlignment=Alignment.CenterVertically,
-                    horizontalArrangement=Arrangement.spacedBy(8.dp),
                 ) {
-                    Icon(icon,null,tint=content,modifier=Modifier.size(22.dp))
-                    if(selected)Text(label,color=content,style=MaterialTheme.typography.labelLarge,fontWeight=FontWeight.SemiBold,maxLines=1)
+                    Icon(icon,null,tint=content,modifier=Modifier.size(22.dp).graphicsLayer{scaleX=bounce.value;scaleY=bounce.value})
+                    AnimatedVisibility(selected,enter=fadeIn(tween(160,delayMillis=80))+expandHorizontally(Motion.spring()),exit=fadeOut(tween(80))+shrinkHorizontally(Motion.spring())) {
+                        Text(label,Modifier.padding(start=8.dp),color=content,style=MaterialTheme.typography.labelLarge,fontWeight=FontWeight.SemiBold,maxLines=1)
+                    }
                 }
             }
         }

@@ -1,5 +1,6 @@
 package com.studynookbible.feature.plans.setup
 
+import com.studynookbible.core.designsystem.popIn
 import com.studynookbible.core.designsystem.AppSlider
 import com.studynookbible.core.designsystem.readableWidth
 import androidx.compose.foundation.background
@@ -256,6 +257,7 @@ private fun StartDatePicker(date: LocalDate, onChange: (LocalDate) -> Unit) {
         },
     )
     DatePickerDialog(
+        modifier = Modifier.popIn(),
         onDismissRequest = { open = false },
         confirmButton = {
             TextButton(onClick = { picker.selectedDateMillis?.let { onChange(utcDate(it)) }; open = false }) { Text(stringResource(R.string.plan_set)) }

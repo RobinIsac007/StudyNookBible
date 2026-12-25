@@ -1,5 +1,6 @@
 package com.studynookbible.core.designsystem
 
+import androidx.compose.ui.Modifier
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
@@ -18,6 +19,7 @@ import java.time.format.FormatStyle
 fun TimeDialog(title: String, hour: Int, minute: Int, onDismiss: () -> Unit, onSet: (hour: Int, minute: Int) -> Unit) {
     val picker = rememberTimePickerState(initialHour = hour, initialMinute = minute)
     AlertDialog(
+        modifier = Modifier.popIn(),
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { TimePicker(picker) },

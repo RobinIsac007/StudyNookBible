@@ -1,5 +1,6 @@
 package com.studynookbible.feature.settings
 
+import com.studynookbible.core.designsystem.popIn
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -162,6 +163,7 @@ internal fun BackupSection(state: SettingsState, onIntent: (SettingsIntent) -> U
         }
     }
     if (state.restorePending) AlertDialog(
+        modifier = Modifier.popIn(),
         onDismissRequest = { onIntent(SettingsIntent.CancelRestore) },
         title = { Text(stringResource(R.string.settings_restore_title)) },
         text = { Text(stringResource(R.string.settings_restore_body)) },

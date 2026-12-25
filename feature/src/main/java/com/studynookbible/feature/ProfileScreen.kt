@@ -1,5 +1,6 @@
 package com.studynookbible.feature
 
+import com.studynookbible.core.designsystem.popIn
 import com.studynookbible.core.designsystem.CardPattern
 import com.studynookbible.core.designsystem.cardPattern
 import com.studynookbible.core.designsystem.readableWidth
@@ -138,6 +139,7 @@ private fun BibleSelectorDialog(
         }
     }
     AlertDialog(
+        modifier = Modifier.popIn(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.profile_select)) },
         text = {

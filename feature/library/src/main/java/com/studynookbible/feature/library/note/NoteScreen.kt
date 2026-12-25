@@ -1,5 +1,6 @@
 package com.studynookbible.feature.library.note
 
+import com.studynookbible.core.designsystem.popIn
 import com.studynookbible.core.designsystem.readableWidth
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -85,6 +86,7 @@ internal fun NoteScreen(state: NoteState, onIntent: (NoteIntent) -> Unit) {
     }
     if (state.confirmingDelete) {
         AlertDialog(
+            modifier = Modifier.popIn(),
             onDismissRequest = { onIntent(NoteIntent.CancelDelete) },
             title = { Text(stringResource(R.string.note_delete_title)) },
             text = { Text(stringResource(R.string.note_delete_body)) },

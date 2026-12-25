@@ -1,5 +1,6 @@
 package com.studynookbible.feature.plans.details
 
+import com.studynookbible.core.designsystem.popIn
 import com.studynookbible.core.designsystem.readableWidth
 import android.Manifest
 import android.os.Build
@@ -363,6 +364,7 @@ private fun CatchUpSheet(onDismiss: () -> Unit, onChoose: (CatchUp) -> Unit) {
 private fun ReminderDialog(hour: Int, minute: Int, onDismiss: () -> Unit, onSet: (Int, Int) -> Unit) {
     val picker = rememberTimePickerState(initialHour = hour, initialMinute = minute)
     AlertDialog(
+        modifier = Modifier.popIn(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.plan_reminder)) },
         text = { TimePicker(picker) },
@@ -374,6 +376,7 @@ private fun ReminderDialog(hour: Int, minute: Int, onDismiss: () -> Unit, onSet:
 @Composable
 private fun ConfirmDialog(title: Int, body: Int, onDismiss: () -> Unit, onConfirm: () -> Unit) {
     AlertDialog(
+        modifier = Modifier.popIn(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(title)) },
         text = { Text(stringResource(body)) },

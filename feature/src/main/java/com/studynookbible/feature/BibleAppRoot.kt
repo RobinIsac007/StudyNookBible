@@ -55,6 +55,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -197,89 +198,88 @@ private fun HomeScreen(
     val languageModes=listOf(ReadingMode.Tamil to "தமிழ்",ReadingMode.Malayalam to "മലയാളം",ReadingMode.English to "English")
     val dailyText=when(s.mode){ReadingMode.Malayalam->phaseState.dailyTextMalayalam;ReadingMode.English,ReadingMode.DouayRheims->phaseState.dailyTextEnglish;else->phaseState.dailyTextTamil}
     val dailyLanguage=when(s.mode){ReadingMode.Malayalam->"Sathyavedapusthakam · 1910";ReadingMode.English,ReadingMode.DouayRheims->"World English Bible";else->stringResource(R.string.edition_tamil_ov)}
-    LazyColumn(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).readableWidth(),contentPadding=PaddingValues(start=18.dp,end=18.dp,top=16.dp,bottom=24.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
+    val hour=java.time.LocalTime.now().hour
+    val greeting=when{firstVisit->R.string.home_welcome_new;hour<12->R.string.home_morning;hour<17->R.string.home_afternoon;else->R.string.home_evening}
+    LazyColumn(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).readableWidth(),contentPadding=PaddingValues(start=18.dp,end=18.dp,top=12.dp,bottom=24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
+        // One line: greeting with the date under it, then language, search and settings.
         item {
-            Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween) {
-                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)) {
-                    Text(java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("EEEE, MMMM d",LocalConfiguration.current.locales[0])).uppercase(),color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=10.sp,letterSpacing=1.1.sp)
-                    Text(stringResource(if(firstVisit)R.string.home_welcome_new else R.string.home_welcome),color=MaterialTheme.colorScheme.onSurface,fontSize=27.sp,fontWeight=FontWeight.SemiBold)
-                    Text(stringResource(R.string.home_welcome_line),color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=12.sp)
+            Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(greeting),color=MaterialTheme.colorScheme.onSurface,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold,maxLines=1,overflow=TextOverflow.Ellipsis)
+                    Text(java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("EEEE, MMMM d",LocalConfiguration.current.locales[0])),color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.bodySmall)
                 }
-                IconButton(onClick=onSettings,modifier=Modifier.size(46.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surface)) { Icon(AppIcon.Settings,stringResource(R.string.settings),tint=MaterialTheme.colorScheme.onSurface) }
+                LanguageChip(languageModes,s.mode,vm::setMode)
+                IconButton(onClick=onSearch) { Icon(AppIcon.Search,stringResource(R.string.home_search),tint=MaterialTheme.colorScheme.onSurface) }
+                IconButton(onClick=onSettings) { Icon(AppIcon.Settings,stringResource(R.string.settings),tint=MaterialTheme.colorScheme.onSurface) }
             }
         }
+        // Today: where reading left off and the plan's reading, the two things the app is opened for.
         item {
-            Surface(onClick=onSearch,shape=RoundedCornerShape(50),color=MaterialTheme.colorScheme.surface,border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant),modifier=Modifier.fillMaxWidth()) {
-                Row(Modifier.padding(horizontal=16.dp,vertical=13.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                    Icon(AppIcon.Search,null,tint=MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(stringResource(R.string.home_search),color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.bodyLarge)
-                }
-            }
-        }
-        item {
-            Row(horizontalArrangement=Arrangement.spacedBy(8.dp),modifier=Modifier.fillMaxWidth()) {
-                languageModes.forEach{(mode,label)->
-                    val selected=s.mode==mode
-                    Surface(modifier=Modifier.weight(1f).clickable{vm.setMode(mode)},shape=RoundedCornerShape(15.dp),color=if(selected)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,border=if(selected)null else BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)) {
-                        Box(Modifier.padding(vertical=11.dp),contentAlignment=Alignment.Center){Text(label,color=if(selected)MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,fontSize=12.sp,fontWeight=if(selected)FontWeight.SemiBold else FontWeight.Normal)}
+            Card(onClick=onReader,shape=RoundedCornerShape(26.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primary,contentColor=MaterialTheme.colorScheme.onPrimary),elevation=CardDefaults.cardElevation(defaultElevation=4.dp)) {
+                Column(Modifier.fillMaxWidth().cardPattern(CardPattern.BottomWaves,MaterialTheme.colorScheme.onPrimary.copy(alpha=.4f),animate=true).padding(horizontal=18.dp,vertical=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                        Icon(AppIcon.MenuBook,null,modifier=Modifier.size(22.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(if(firstVisit)R.string.home_start else R.string.home_continue),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimary.copy(alpha=.8f))
+                            Text("${currentBook?.englishName?:"John"} ${s.position?.chapter?:1}:${s.position?.verse?:1}",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold,maxLines=1,overflow=TextOverflow.Ellipsis)
+                            if(currentBookName!=null&&currentBookName!=currentBook?.englishName)Text(currentBookName,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimary.copy(alpha=.75f),maxLines=1,overflow=TextOverflow.Ellipsis)
+                        }
+                        Surface(onClick=onReader,color=MaterialTheme.colorScheme.onPrimary,contentColor=MaterialTheme.colorScheme.primary,shape=RoundedCornerShape(50)) { Text(stringResource(R.string.home_open_bible),Modifier.padding(horizontal=18.dp,vertical=9.dp),style=MaterialTheme.typography.labelLarge,fontWeight=FontWeight.SemiBold) }
                     }
+                    HorizontalDivider(color=MaterialTheme.colorScheme.onPrimary.copy(alpha=.18f))
+                    planCard()
+                    Spacer(Modifier.height(18.dp))
                 }
             }
         }
         item {
-            Card(onClick=onReader,shape=RoundedCornerShape(28.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primary),elevation=CardDefaults.cardElevation(defaultElevation=4.dp)) {
-                Column(Modifier.fillMaxWidth().heightIn(min=190.dp).cardPattern(CardPattern.BottomWaves,MaterialTheme.colorScheme.onPrimary.copy(alpha=.42f),animate=true).padding(19.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
-                    Surface(color=MaterialTheme.colorScheme.onPrimary.copy(alpha=.12f),shape=RoundedCornerShape(50)) { Text(stringResource(if(firstVisit)R.string.home_start_here else R.string.home_pick_up),Modifier.padding(horizontal=10.dp,vertical=6.dp),style=MaterialTheme.typography.labelSmall,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onPrimary) }
-                    Text(stringResource(if(firstVisit)R.string.home_start else R.string.home_continue),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onPrimary)
-                    Text("${currentBook?.englishName?:"John"} ${s.position?.chapter?:1}:${s.position?.verse?:1}",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Medium,color=MaterialTheme.colorScheme.onPrimary)
-                    Text(currentBookName?:stringResource(R.string.home_quiet),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimary.copy(alpha=.78f),maxLines=1,overflow=TextOverflow.Ellipsis)
-                    Surface(color=MaterialTheme.colorScheme.onPrimary,shape=RoundedCornerShape(14.dp)) { Text(stringResource(R.string.home_open_bible),Modifier.padding(horizontal=13.dp,vertical=9.dp),style=MaterialTheme.typography.labelMedium,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.primary) }
-                }
-            }
-        }
-        item { planCard() }
-        item {
-            Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween) {
-                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
-                    Text(stringResource(R.string.home_stillness),style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurface)
-                    Text(stringResource(R.string.home_today),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Text(stringResource(R.string.home_open),style=MaterialTheme.typography.labelSmall,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.primary,modifier=Modifier.clickable(onClick=onDaily).padding(7.dp))
-            }
-            Spacer(Modifier.height(9.dp))
-            Card(onClick=onDaily,shape=RoundedCornerShape(25.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surface),elevation=CardDefaults.cardElevation(defaultElevation=3.dp)) {
-                Column(Modifier.fillMaxWidth().cardPattern(CardPattern.Waves).padding(18.dp),verticalArrangement=Arrangement.spacedBy(13.dp)) {
-                    Text(dailyText.ifBlank{"இன்றைய வேத வசனம் ஏற்றப்படுகிறது…"},color=MaterialTheme.colorScheme.onSurface,fontSize=19.sp,lineHeight=28.sp,maxLines=4,overflow=TextOverflow.Ellipsis)
-                    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween) {
-                        Text("${phaseState.daily?.let{"${it.bookId} ${it.chapter}:${it.verse}"}?:stringResource(R.string.home_offline)}  ·  $dailyLanguage",color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=10.sp,modifier=Modifier.weight(1f),maxLines=1,overflow=TextOverflow.Ellipsis)
-                        Text("↗",fontSize=18.sp,color=MaterialTheme.colorScheme.primary)
-                    }
+            Card(onClick=onDaily,shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surface),elevation=CardDefaults.cardElevation(defaultElevation=2.dp)) {
+                Column(Modifier.fillMaxWidth().cardPattern(CardPattern.Waves).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.home_today).uppercase(),style=MaterialTheme.typography.labelSmall,fontWeight=FontWeight.Bold,letterSpacing=1.sp,color=MaterialTheme.colorScheme.primary)
+                    Text(dailyText.ifBlank{"இன்றைய வேத வசனம் ஏற்றப்படுகிறது…"},color=MaterialTheme.colorScheme.onSurface,fontSize=16.sp,lineHeight=24.sp,maxLines=3,overflow=TextOverflow.Ellipsis)
+                    Text("${phaseState.daily?.let{"${it.bookId} ${it.chapter}:${it.verse}"}?:stringResource(R.string.home_offline)}  ·  $dailyLanguage",color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.labelSmall,maxLines=1,overflow=TextOverflow.Ellipsis)
                 }
             }
         }
         item {
-            Text(stringResource(R.string.home_explore),style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurface)
-            Spacer(Modifier.height(9.dp))
-            Row(horizontalArrangement=Arrangement.spacedBy(11.dp)) {
-                HomeActionCard(stringResource(R.string.home_go),stringResource(R.string.home_go_line),"book",onContents,Modifier.weight(1f))
-                HomeActionCard(stringResource(R.string.home_ask),stringResource(R.string.home_ask_line),"ask",onAsk,Modifier.weight(1f))
+            Row(horizontalArrangement=Arrangement.spacedBy(10.dp),modifier=Modifier.fillMaxWidth().height(IntrinsicSize.Max)) {
+                HomeActionTile(stringResource(R.string.home_go),"book",onContents,Modifier.weight(1f))
+                HomeActionTile(stringResource(R.string.home_ask),"ask",onAsk,Modifier.weight(1f))
+                HomeActionTile(stringResource(R.string.home_library),"saved",onLibrary,Modifier.weight(1f))
             }
-            Spacer(Modifier.height(11.dp))
-            HomeActionCard(stringResource(R.string.home_library),stringResource(R.string.home_library_line),"saved",onLibrary,Modifier.fillMaxWidth())
+        }
+    }
+}
+
+/** The reading language as a small chip; a tap lists the three to switch between. */
+@Composable
+private fun LanguageChip(modes:List<Pair<ReadingMode,String>>,current:ReadingMode,onSelect:(ReadingMode)->Unit) {
+    var open by remember{mutableStateOf(false)}
+    Box {
+        Surface(onClick={open=true},shape=RoundedCornerShape(50),color=MaterialTheme.colorScheme.surface,border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)) {
+            Row(Modifier.padding(start=12.dp,end=8.dp,top=6.dp,bottom=6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(2.dp)) {
+                Text(modes.firstOrNull{it.first==current}?.second?:"English",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.onSurface)
+                Text("▾",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        DropdownMenu(expanded=open,onDismissRequest={open=false}) {
+            modes.forEach{(mode,label)->
+                DropdownMenuItem(text={Text(label,fontWeight=if(mode==current)FontWeight.SemiBold else FontWeight.Normal)},onClick={onSelect(mode);open=false})
+            }
         }
     }
 }
 
 @Composable
-private fun HomeActionCard(title:String,subtitle:String,glyph:String,onClick:()->Unit,modifier:Modifier=Modifier) {
-    Card(onClick=onClick,modifier=modifier.heightIn(min=140.dp),shape=RoundedCornerShape(23.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surface),elevation=CardDefaults.cardElevation(defaultElevation=2.dp)) {
-        Column(Modifier.fillMaxWidth().heightIn(min=140.dp).cardPattern(CardPattern.Waves).padding(14.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
-            HomeActionGlyph(glyph,Modifier.size(42.dp))
-            Text(title,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurface)
-            Text(subtitle,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=1,overflow=TextOverflow.Ellipsis)
+private fun HomeActionTile(title:String,glyph:String,onClick:()->Unit,modifier:Modifier=Modifier) {
+    Card(onClick=onClick,modifier=modifier.fillMaxHeight(),shape=RoundedCornerShape(20.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surface),elevation=CardDefaults.cardElevation(defaultElevation=1.dp)) {
+        Column(Modifier.fillMaxWidth().padding(vertical=14.dp,horizontal=8.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            HomeActionGlyph(glyph,Modifier.size(38.dp))
+            Text(title,style=MaterialTheme.typography.labelLarge,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurface,textAlign=TextAlign.Center,maxLines=2)
         }
     }
 }
+
 
 @Composable
 private fun HomeActionGlyph(kind:String,modifier:Modifier=Modifier) {

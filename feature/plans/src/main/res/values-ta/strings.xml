@@ -10,8 +10,6 @@
     <string name="plans_create_title">நீங்களே உருவாக்குங்கள்</string>
     <string name="plans_create_body">புத்தகங்களையும் நாட்களின் எண்ணிக்கையையும் தேர்வுசெய்யுங்கள்.</string>
     <string name="plans_catholic_tag">73 புத்தகங்கள்</string>
-    <string name="plans_today_home_title">உங்கள் வாசிப்புத் திட்டம்</string>
-    <string name="plans_see_all">அனைத்தும்</string>
     <string name="plans_find_title">உங்கள் வேகத்துக்கு ஏற்ற திட்டத்தைக் கண்டுபிடியுங்கள்</string>
     <string name="plans_find_body">30 நாட்களில் சுவிசேஷங்கள் முதல் ஒரு வருடத்தில் முழு வேதாகமம் வரை.</string>
     <string name="plans_quick_start">30 நாட்களில் சுவிசேஷங்களைத் தொடங்கு</string>

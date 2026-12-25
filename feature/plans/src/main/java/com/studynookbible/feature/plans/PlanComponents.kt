@@ -72,38 +72,31 @@ internal fun StatusChip(status: PlanStatus, onTint: Boolean = false) {
     }
 }
 
-/**
- * The main card for a plan, today's reading first: what to read, one tap to start it, then where the plan stands.
- * [lead] tints it as the head of the Plans screen, where its [pattern] also drifts.
- */
+/** The Plans screen's lead card, today's reading first: what to read, one tap to start it, then where the plan stands. */
 @Composable
 internal fun PlanHeroCard(
     card: PlanCardUi,
     onOpen: () -> Unit,
     onRead: (ChapterRef) -> Unit,
     modifier: Modifier = Modifier,
-    pattern: CardPattern = CardPattern.Waves,
-    lead: Boolean = false,
 ) {
-    val container = if (lead) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
     Card(
         onClick = onOpen,
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.extraLarge,
-        colors = CardDefaults.cardColors(containerColor = container),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (lead) 3.dp else 1.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
     ) {
         val ink = LocalContentColor.current
         val faint = ink.copy(alpha = .72f)
-        val patternColor = if (lead) ink.copy(alpha = .3f) else MaterialTheme.colorScheme.primary.copy(alpha = .28f)
         Column(
-            Modifier.fillMaxWidth().cardPattern(pattern, patternColor, animate = lead).padding(Spacing.l),
+            Modifier.fillMaxWidth().cardPattern(CardPattern.Waves, ink.copy(alpha = .3f), animate = true).padding(Spacing.l),
             verticalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                     Text(card.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    StatusChip(card.status, onTint = lead)
+                    StatusChip(card.status, onTint = true)
                 }
                 ProgressRing(card.progress, 52.dp, track = ink.copy(alpha = .15f))
             }

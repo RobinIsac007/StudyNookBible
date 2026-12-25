@@ -1,26 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_welcome">மீண்டும் வருக</string>
-    <string name="home_welcome_line">இன்று வசனத்துக்குக் கொஞ்சம் நேரம் ஒதுக்குங்கள்.</string>
     <string name="home_search">சொற்கள் அல்லது வசனக் குறிப்பைத் தேடுங்கள்</string>
-    <string name="home_pick_up">விட்ட இடத்திலிருந்து தொடருங்கள்</string>
     <string name="home_continue">வாசிப்பைத் தொடருங்கள்</string>
+    <string name="home_morning">காலை வணக்கம்</string>
+    <string name="home_afternoon">மதிய வணக்கம்</string>
+    <string name="home_evening">மாலை வணக்கம்</string>
+    <string name="home_change_language">மொழியை மாற்று</string>
     <string name="home_welcome_new">நல்வரவு</string>
-    <string name="home_start_here">இங்கே தொடங்குங்கள்</string>
     <string name="home_start">வாசிக்கத் தொடங்குங்கள்</string>
-    <string name="home_quiet">உங்கள் அடுத்த அமைதியான நேரம் இதோ.</string>
-    <string name="home_open_bible">வேதாகமத்தைத் திற  →</string>
-    <string name="home_stillness">அமைதியின் ஒரு நிமிடம்</string>
+    <string name="home_open_bible">திற</string>
     <string name="home_today">இன்றைய வசனம்</string>
-    <string name="home_open">திற  →</string>
-    <string name="home_explore">ஆராயுங்கள்</string>
     <string name="home_offline">ஆஃப்லைன்</string>
     <string name="home_go">பகுதிக்குச் செல்</string>
-    <string name="home_go_line">புத்தகங்களும் அதிகாரங்களும்</string>
     <string name="home_ask">வேதாகமத்திடம் கேளுங்கள்</string>
-    <string name="home_ask_line">ஒரு கேள்வியை ஆராயுங்கள்</string>
     <string name="home_library">உங்கள் நூலகம்</string>
-    <string name="home_library_line">நிறக்குறிகள், புத்தகக்குறிகள், குறிப்புகள்</string>
     <string name="edition_tamil_ov">தமிழ் பழைய மொழிபெயர்ப்பு · BSI 1957</string>
     <string name="back">பின்செல்</string>
     <string name="catholic_books">புத்தகங்கள்</string>

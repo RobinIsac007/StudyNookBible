@@ -10,8 +10,6 @@
     <string name="plans_create_title">Create your own</string>
     <string name="plans_create_body">Choose the books and how many days.</string>
     <string name="plans_catholic_tag">73 books</string>
-    <string name="plans_today_home_title">Your reading plan</string>
-    <string name="plans_see_all">See all</string>
     <string name="plans_find_title">Find a plan that fits your pace</string>
     <string name="plans_find_body">From the Gospels in 30 days to the whole Bible in a year.</string>
     <string name="plans_quick_start">Start the Gospels in 30 days</string>

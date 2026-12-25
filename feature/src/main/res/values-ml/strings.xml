@@ -1,26 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_welcome">വീണ്ടും സ്വാഗതം</string>
-    <string name="home_welcome_line">ഇന്ന് ദൈവവചനത്തിനായി അൽപം സമയം മാറ്റിവയ്ക്കൂ.</string>
     <string name="home_search">വാക്കുകളോ വാക്യസൂചനയോ തിരയുക</string>
-    <string name="home_pick_up">നിർത്തിയിടത്തുനിന്ന് തുടരുക</string>
     <string name="home_continue">വായന തുടരുക</string>
+    <string name="home_morning">സുപ്രഭാതം</string>
+    <string name="home_afternoon">ശുഭ മധ്യാഹ്നം</string>
+    <string name="home_evening">ശുഭ സായാഹ്നം</string>
+    <string name="home_change_language">ഭാഷ മാറ്റുക</string>
     <string name="home_welcome_new">സ്വാഗതം</string>
-    <string name="home_start_here">ഇവിടെ തുടങ്ങാം</string>
     <string name="home_start">വായിച്ചു തുടങ്ങാം</string>
-    <string name="home_quiet">നിങ്ങളുടെ അടുത്ത ശാന്തനിമിഷം ഇതാ.</string>
-    <string name="home_open_bible">ബൈബിൾ തുറക്കുക  →</string>
-    <string name="home_stillness">ഒരു ശാന്തനിമിഷം</string>
+    <string name="home_open_bible">തുറക്കുക</string>
     <string name="home_today">ഇന്നത്തെ വചനം</string>
-    <string name="home_open">തുറക്കുക  →</string>
-    <string name="home_explore">കണ്ടെത്തുക</string>
     <string name="home_offline">ഓഫ്‌ലൈൻ</string>
     <string name="home_go">ഭാഗത്തേക്ക് പോകുക</string>
-    <string name="home_go_line">പുസ്തകങ്ങളും അദ്ധ്യായങ്ങളും</string>
     <string name="home_ask">ബൈബിളിനോട് ചോദിക്കുക</string>
-    <string name="home_ask_line">ഒരു ചോദ്യം അന്വേഷിക്കുക</string>
     <string name="home_library">നിങ്ങളുടെ ലൈബ്രറി</string>
-    <string name="home_library_line">ഹൈലൈറ്റുകൾ, ബുക്ക്മാർക്കുകൾ, കുറിപ്പുകൾ</string>
     <string name="edition_tamil_ov">തമിഴ് പഴയ പരിഭാഷ · BSI 1957</string>
     <string name="back">തിരികെ</string>
     <string name="catholic_books">പുസ്തകങ്ങൾ</string>

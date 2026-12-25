@@ -82,7 +82,7 @@ internal fun PlansScreen(
             item { IntroCard(onStart = { onOpenSetup(QUICK_START) }) }
         } else {
             items(state.active, key = { it.id }) { card ->
-                if (card == state.active.first()) PlanHeroCard(card, onOpen = { onOpenPlan(card.id) }, onRead = { onRead(it, card.edition) }, lead = true)
+                if (card == state.active.first()) PlanHeroCard(card, onOpen = { onOpenPlan(card.id) }, onRead = { onRead(it, card.edition) })
                 else PlanRowCard(card, onOpen = { onOpenPlan(card.id) })
             }
         }

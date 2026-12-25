@@ -1,5 +1,7 @@
 package com.studynookbible.feature.assistant
 
+import com.studynookbible.core.designsystem.CardPattern
+import com.studynookbible.core.designsystem.cardPattern
 import com.studynookbible.core.designsystem.readableWidth
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -118,7 +120,7 @@ private fun Welcome(state: AssistantState, onIntent: (AssistantIntent) -> Unit, 
         suggestions.forEach { suggestion ->
             val text = stringResource(suggestion)
             OutlinedCard(onClick = { onIntent(AssistantIntent.Ask(text)) }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                Text(text, Modifier.padding(horizontal = 16.dp, vertical = 12.dp), style = MaterialTheme.typography.bodyMedium)
+                Text(text, Modifier.fillMaxWidth().cardPattern(CardPattern.Waves).padding(horizontal = 16.dp, vertical = 12.dp), style = MaterialTheme.typography.bodyMedium)
             }
         }
     }
@@ -136,7 +138,7 @@ private fun TurnItem(turn: Turn, onIntent: (AssistantIntent) -> Unit, onOpenSetu
             Text(turn.question, Modifier.padding(horizontal = 14.dp, vertical = 10.dp), color = MaterialTheme.colorScheme.onPrimary)
         }
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer), modifier = Modifier.fillMaxWidth().animateContentSize()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.fillMaxWidth().cardPattern(CardPattern.Waves).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 when (turn.status) {
                     TurnStatus.Searching -> Working(R.string.assistant_reading)
                     TurnStatus.Writing -> {

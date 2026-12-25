@@ -1,5 +1,7 @@
 package com.studynookbible.feature.library.saved
 
+import com.studynookbible.core.designsystem.CardPattern
+import com.studynookbible.core.designsystem.cardPattern
 import com.studynookbible.core.designsystem.readableWidth
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -120,7 +122,7 @@ private fun SavedList(
                     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
                         val mark = if (item.saved.kind == "highlight") Color(item.saved.color) else MaterialTheme.colorScheme.primary
                         Box(Modifier.width(5.dp).fillMaxHeight().background(mark))
-                        Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Column(Modifier.weight(1f).cardPattern(CardPattern.Ribbon).padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                             Text(item.reference, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                             Text(item.text, style = MaterialTheme.typography.bodyLarge, maxLines = 4, overflow = TextOverflow.Ellipsis)
                         }
@@ -139,7 +141,7 @@ private fun NoteList(notes: List<NoteItem>, onOpen: (String) -> Unit, onDelete: 
         items(notes, key = { it.note.id }) { item ->
             Deletable(onDelete = { onDelete(item.note) }) {
                 Surface(onClick = { onOpen(item.note.id) }, shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface) {
-                    Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    Column(Modifier.fillMaxWidth().cardPattern(CardPattern.Ribbon).padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(item.reference, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
                             Text(dates.format(Date(item.note.updatedAt)), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

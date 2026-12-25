@@ -1,5 +1,7 @@
 package com.studynookbible.feature.settings
 
+import com.studynookbible.core.designsystem.CardPattern
+import com.studynookbible.core.designsystem.cardPattern
 import com.studynookbible.core.designsystem.readableWidth
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -160,8 +162,9 @@ private fun SettingsSection(@StringRes title: Int, content: @Composable ColumnSc
         Card(
             shape = MaterialTheme.shapes.large,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            content = content,
-        )
+        ) {
+            Column(Modifier.fillMaxWidth().cardPattern(CardPattern.Rosette), content = content)
+        }
     }
 }
 

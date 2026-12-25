@@ -1,5 +1,7 @@
 package com.studynookbible.feature
 
+import com.studynookbible.core.designsystem.CardPattern
+import com.studynookbible.core.designsystem.cardPattern
 import com.studynookbible.core.designsystem.readableWidth
 import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.setValue
@@ -79,7 +81,7 @@ internal fun ProfileScreen(
         Text(stringResource(R.string.profile_title), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
         Text(stringResource(R.string.profile_line), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Card(shape = RoundedCornerShape(26.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
-            Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(Modifier.fillMaxWidth().cardPattern(CardPattern.Rosette).padding(18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(62.dp)) {
                     Box(contentAlignment = Alignment.Center) { Text(name.trim().firstOrNull()?.uppercase() ?: "✦", fontSize = 26.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold) }
                 }
@@ -162,7 +164,7 @@ private fun BibleSelectorDialog(
 @Composable
 private fun ProfileLinkCard(title: String, subtitle: String, onClick: () -> Unit) {
     Card(onClick = onClick, shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 15.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+        Row(Modifier.fillMaxWidth().cardPattern(CardPattern.Rosette).padding(horizontal = 16.dp, vertical = 15.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -1,6 +1,8 @@
 package com.studynookbible.feature
 
 import com.studynookbible.core.designsystem.readableWidth
+import com.studynookbible.core.designsystem.CardPattern
+import com.studynookbible.core.designsystem.cardPattern
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Row
 import com.studynookbible.core.designsystem.RailWidth
@@ -226,7 +228,7 @@ private fun HomeScreen(
         }
         item {
             Card(onClick=onReader,shape=RoundedCornerShape(28.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primary),elevation=CardDefaults.cardElevation(defaultElevation=4.dp)) {
-                Row(Modifier.fillMaxWidth().heightIn(min=190.dp).padding(19.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth().heightIn(min=190.dp).cardPattern(CardPattern.Waves,MaterialTheme.colorScheme.onPrimary.copy(alpha=.42f),animate=true).padding(19.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                     Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(9.dp)) {
                         Surface(color=MaterialTheme.colorScheme.onPrimary.copy(alpha=.12f),shape=RoundedCornerShape(50)) { Text(stringResource(if(firstVisit)R.string.home_start_here else R.string.home_pick_up),Modifier.padding(horizontal=10.dp,vertical=6.dp),style=MaterialTheme.typography.labelSmall,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onPrimary) }
                         Text(stringResource(if(firstVisit)R.string.home_start else R.string.home_continue),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onPrimary)
@@ -249,7 +251,7 @@ private fun HomeScreen(
             }
             Spacer(Modifier.height(9.dp))
             Card(onClick=onDaily,shape=RoundedCornerShape(25.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surface),elevation=CardDefaults.cardElevation(defaultElevation=3.dp)) {
-                Column(Modifier.fillMaxWidth().padding(18.dp),verticalArrangement=Arrangement.spacedBy(13.dp)) {
+                Column(Modifier.fillMaxWidth().cardPattern(CardPattern.Waves).padding(18.dp),verticalArrangement=Arrangement.spacedBy(13.dp)) {
                     Text(dailyText.ifBlank{"இன்றைய வேத வசனம் ஏற்றப்படுகிறது…"},color=MaterialTheme.colorScheme.onSurface,fontSize=19.sp,lineHeight=28.sp,maxLines=4,overflow=TextOverflow.Ellipsis)
                     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween) {
                         Text("${phaseState.daily?.let{"${it.bookId} ${it.chapter}:${it.verse}"}?:stringResource(R.string.home_offline)}  ·  $dailyLanguage",color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=10.sp,modifier=Modifier.weight(1f),maxLines=1,overflow=TextOverflow.Ellipsis)
@@ -274,7 +276,7 @@ private fun HomeScreen(
 @Composable
 private fun HomeActionCard(title:String,subtitle:String,glyph:String,onClick:()->Unit,modifier:Modifier=Modifier) {
     Card(onClick=onClick,modifier=modifier.heightIn(min=140.dp),shape=RoundedCornerShape(23.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surface),elevation=CardDefaults.cardElevation(defaultElevation=2.dp)) {
-        Column(Modifier.fillMaxWidth().padding(14.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
+        Column(Modifier.fillMaxWidth().heightIn(min=140.dp).cardPattern(CardPattern.Waves).padding(14.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
             HomeActionGlyph(glyph,Modifier.size(42.dp))
             Text(title,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurface)
             Text(subtitle,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=1,overflow=TextOverflow.Ellipsis)

@@ -1,5 +1,7 @@
 package com.studynookbible.feature.onboarding
 
+import com.studynookbible.core.designsystem.CardPattern
+import com.studynookbible.core.designsystem.cardPattern
 import com.studynookbible.core.designsystem.readableWidth
 import android.Manifest
 import android.content.pm.PackageManager
@@ -130,7 +132,7 @@ private fun BibleStep(state: OnboardingState, onIntent: (OnboardingIntent) -> Un
             ),
             modifier = Modifier.fillMaxWidth().selectable(selected, role = Role.RadioButton) { onIntent(OnboardingIntent.SelectEdition(edition)) },
         ) {
-            Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().cardPattern(CardPattern.Ribbon).padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(edition.label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(edition.title, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -164,7 +166,7 @@ private fun ComfortStep(state: OnboardingState, onIntent: (OnboardingIntent) -> 
         steps = range.last - range.first - 1,
     )
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.fillMaxWidth().cardPattern(CardPattern.Ribbon).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
                 state.sample,
                 fontSize = state.fontSize.sp,
@@ -185,7 +187,7 @@ private fun HabitStep(state: OnboardingState, onIntent: (OnboardingIntent) -> Un
     var picking by rememberSaveable { mutableStateOf(false) }
     Heading(R.string.onboarding_habit_title, R.string.onboarding_habit_body)
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-        Row(Modifier.padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().cardPattern(CardPattern.Ribbon).padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.onboarding_reminder), style = MaterialTheme.typography.titleMedium)
                 Text(

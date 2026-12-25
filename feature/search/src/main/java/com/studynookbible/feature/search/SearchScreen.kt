@@ -1,5 +1,7 @@
 package com.studynookbible.feature.search
 
+import com.studynookbible.core.designsystem.CardPattern
+import com.studynookbible.core.designsystem.cardPattern
 import com.studynookbible.core.designsystem.readableWidth
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -204,7 +206,7 @@ private fun ReferenceCard(ref: ReferenceMatch, onOpen: () -> Unit) {
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.primaryContainer,
     ) {
-        Row(Modifier.padding(Spacing.l), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Row(Modifier.fillMaxWidth().cardPattern(CardPattern.Dots).padding(Spacing.l), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 Text(
                     stringResource(R.string.search_go_to, ref.label),

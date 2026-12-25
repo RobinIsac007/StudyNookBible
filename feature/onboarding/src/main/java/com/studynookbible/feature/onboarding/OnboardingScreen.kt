@@ -1,5 +1,6 @@
 package com.studynookbible.feature.onboarding
 
+import com.studynookbible.core.designsystem.AppSlider
 import com.studynookbible.core.designsystem.CardPattern
 import com.studynookbible.core.designsystem.cardPattern
 import com.studynookbible.core.designsystem.readableWidth
@@ -36,7 +37,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -157,13 +157,11 @@ private fun ComfortStep(state: OnboardingState, onIntent: (OnboardingIntent) -> 
             ) { Text(stringResource(theme.label())) }
         }
     }
-    Text(stringResource(R.string.onboarding_text_size), style = MaterialTheme.typography.titleSmall)
-    val range = ReadingPreferences.FontSizeRange
-    Slider(
-        value = state.fontSize.toFloat(),
-        onValueChange = { onIntent(OnboardingIntent.ChangeFontSize(it.toInt())) },
-        valueRange = range.first.toFloat()..range.last.toFloat(),
-        steps = range.last - range.first - 1,
+    AppSlider(
+        value = state.fontSize,
+        onValueChange = { onIntent(OnboardingIntent.ChangeFontSize(it)) },
+        range = ReadingPreferences.FontSizeRange,
+        label = stringResource(R.string.onboarding_text_size),
     )
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
         Column(Modifier.fillMaxWidth().cardPattern(CardPattern.Ribbon).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

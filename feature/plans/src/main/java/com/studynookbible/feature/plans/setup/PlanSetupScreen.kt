@@ -1,5 +1,6 @@
 package com.studynookbible.feature.plans.setup
 
+import com.studynookbible.core.designsystem.AppSlider
 import com.studynookbible.core.designsystem.readableWidth
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -34,7 +35,6 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -59,7 +59,6 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-import kotlin.math.roundToInt
 
 @Composable
 internal fun PlanSetupScreen(state: PlanSetupState, onIntent: (PlanSetupIntent) -> Unit, onBack: () -> Unit) {
@@ -177,7 +176,7 @@ private fun LengthPicker(days: Int, onChange: (Int) -> Unit) {
             FilterChip(selected = days == option, onClick = { onChange(option) }, label = { Text(pluralStringResource(R.plurals.setup_days, option, option)) })
         }
     }
-    Slider(value = days.toFloat(), onValueChange = { onChange(it.roundToInt()) }, valueRange = 7f..365f)
+    AppSlider(days, onChange, 7..365)
 }
 
 /** The first days as a short timeline, so the pace is felt before starting. */

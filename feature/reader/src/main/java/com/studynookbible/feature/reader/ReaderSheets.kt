@@ -1,5 +1,6 @@
 package com.studynookbible.feature.reader
 
+import com.studynookbible.core.designsystem.AppSlider
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.clickable
 import com.studynookbible.core.domain.Edition
@@ -32,7 +33,6 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -58,7 +58,6 @@ import com.studynookbible.core.domain.AppTheme
 import com.studynookbible.core.domain.ReadingPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 
 /** Book, then chapter (which opens it), then an optional verse. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -248,8 +247,8 @@ internal fun TextSheet(preferences: ReadingPreferences, onIntent: (ReaderIntent)
                 ),
             )
             val sizes = ReadingPreferences.FontSizeRange
-            SliderRow(stringResource(R.string.text_size), preferences.fontSize, sizes) { onIntent(ReaderIntent.SetFontSize(it)) }
-            SliderRow(stringResource(R.string.text_spacing), preferences.lineSpacing, ReadingPreferences.LineSpacingRange) { onIntent(ReaderIntent.SetLineSpacing(it)) }
+            AppSlider(preferences.fontSize, { onIntent(ReaderIntent.SetFontSize(it)) }, sizes, Modifier.padding(top = 16.dp), label = stringResource(R.string.text_size))
+            AppSlider(preferences.lineSpacing, { onIntent(ReaderIntent.SetLineSpacing(it)) }, ReadingPreferences.LineSpacingRange, Modifier.padding(top = 16.dp), label = stringResource(R.string.text_spacing))
             SheetTitle(stringResource(R.string.text_theme), Modifier.padding(top = 12.dp, bottom = 8.dp))
             val themes = listOf(
                 AppTheme.System to R.string.theme_system,
@@ -269,19 +268,6 @@ internal fun TextSheet(preferences: ReadingPreferences, onIntent: (ReaderIntent)
             }
         }
     }
-}
-
-@Composable
-private fun SliderRow(label: String, value: Int, range: IntRange, onChange: (Int) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-        Text(value.toString(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-    }
-    Slider(
-        value = value.toFloat(),
-        onValueChange = { if (it.roundToInt() != value) onChange(it.roundToInt()) },
-        valueRange = range.first.toFloat()..range.last.toFloat(),
-    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

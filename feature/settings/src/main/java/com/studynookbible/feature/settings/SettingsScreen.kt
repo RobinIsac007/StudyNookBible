@@ -1,5 +1,6 @@
 package com.studynookbible.feature.settings
 
+import com.studynookbible.core.designsystem.AppSlider
 import com.studynookbible.core.designsystem.CardPattern
 import com.studynookbible.core.designsystem.cardPattern
 import com.studynookbible.core.designsystem.readableWidth
@@ -23,7 +24,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,7 +41,6 @@ import com.studynookbible.core.designsystem.Spacing
 import com.studynookbible.core.designsystem.readingLineHeight
 import com.studynookbible.core.domain.AppTheme
 import com.studynookbible.core.domain.ReadingPreferences
-import kotlin.math.roundToInt
 
 @Composable
 internal fun SettingsScreen(
@@ -59,7 +58,7 @@ internal fun SettingsScreen(
             Modifier.readableWidth().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = Spacing.s),
             verticalArrangement = Arrangement.spacedBy(Spacing.xl),
         ) {
-            SettingsSection(R.string.settings_section_reading) {
+            SettingsSection(R.string.settings_section_reading, patterned = true) {
                 ReadingSettings(state.preferences, onIntent)
             }
             SettingsSection(R.string.settings_section_language) { LanguageSection(state, onIntent) }
@@ -104,17 +103,17 @@ private fun ReadingSettings(preferences: ReadingPreferences, onIntent: (Settings
             }
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        PreferenceSlider(
-            label = R.string.settings_text_size,
+        AppSlider(
             value = preferences.fontSize,
+            onValueChange = { onIntent(SettingsIntent.ChangeFontSize(it)) },
             range = ReadingPreferences.FontSizeRange,
-            onChange = { onIntent(SettingsIntent.ChangeFontSize(it)) },
+            label = stringResource(R.string.settings_text_size),
         )
-        PreferenceSlider(
-            label = R.string.settings_line_spacing,
+        AppSlider(
             value = preferences.lineSpacing,
+            onValueChange = { onIntent(SettingsIntent.ChangeLineSpacing(it)) },
             range = ReadingPreferences.LineSpacingRange,
-            onChange = { onIntent(SettingsIntent.ChangeLineSpacing(it)) },
+            label = stringResource(R.string.settings_line_spacing),
         )
         Surface(color = MaterialTheme.colorScheme.background, shape = MaterialTheme.shapes.medium) {
             Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
@@ -134,23 +133,7 @@ private fun ReadingSettings(preferences: ReadingPreferences, onIntent: (Settings
 }
 
 @Composable
-private fun PreferenceSlider(@StringRes label: Int, value: Int, range: IntRange, onChange: (Int) -> Unit) {
-    Column {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(label), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-            Text(value.toString(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-        }
-        Slider(
-            value = value.toFloat(),
-            onValueChange = { onChange(it.roundToInt()) },
-            valueRange = range.first.toFloat()..range.last.toFloat(),
-            steps = range.last - range.first - 1,
-        )
-    }
-}
-
-@Composable
-private fun SettingsSection(@StringRes title: Int, content: @Composable ColumnScope.() -> Unit) {
+private fun SettingsSection(@StringRes title: Int, patterned: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Text(
             stringResource(title).uppercase(),
@@ -163,7 +146,9 @@ private fun SettingsSection(@StringRes title: Int, content: @Composable ColumnSc
             shape = MaterialTheme.shapes.large,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         ) {
-            Column(Modifier.fillMaxWidth().cardPattern(CardPattern.Rosette), content = content)
+            // Only the first card carries the screen's pattern, drifting slowly; the rest stay plain.
+            val pattern = if (patterned) Modifier.cardPattern(CardPattern.Rosette, animate = true) else Modifier
+            Column(Modifier.fillMaxWidth().then(pattern), content = content)
         }
     }
 }

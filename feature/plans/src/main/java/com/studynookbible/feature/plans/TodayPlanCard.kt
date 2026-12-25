@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.studynookbible.core.designsystem.AppIcon
+import com.studynookbible.core.designsystem.CardPattern
 import com.studynookbible.core.designsystem.Icon
 import com.studynookbible.core.designsystem.Spacing
 import com.studynookbible.core.domain.plan.ChapterRef
@@ -47,7 +48,7 @@ fun TodayPlanCard(
         }
         val card = state.active.firstOrNull()
         if (card != null) {
-            PlanHeroCard(card, onOpen = { onOpenPlan(card.id) }, onRead = { onOpenChapter(it, card.edition) })
+            PlanHeroCard(card, onOpen = { onOpenPlan(card.id) }, onRead = { onOpenChapter(it, card.edition) }, pattern = CardPattern.Waves)
         } else {
             Card(
                 onClick = onOpenPlans,

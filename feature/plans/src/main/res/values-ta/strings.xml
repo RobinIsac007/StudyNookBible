@@ -14,6 +14,12 @@
     <string name="plans_see_all">அனைத்தும்</string>
     <string name="plans_find_title">உங்கள் வேகத்துக்கு ஏற்ற திட்டத்தைக் கண்டுபிடியுங்கள்</string>
     <string name="plans_find_body">30 நாட்களில் சுவிசேஷங்கள் முதல் ஒரு வருடத்தில் முழு வேதாகமம் வரை.</string>
+    <string name="plans_quick_start">30 நாட்களில் சுவிசேஷங்களைத் தொடங்கு</string>
+    <string name="plans_suggested">பரிந்துரை</string>
+    <plurals name="plans_finished_count">
+        <item quantity="one">%d திட்டம் முடிந்தது</item>
+        <item quantity="other">%d திட்டங்கள் முடிந்தன</item>
+    </plurals>
     <string name="plan_day_of">நாள் %1$d / %2$d</string>
     <string name="plan_chapters_read">%2$d அதிகாரங்களில் %1$d</string>
     <string name="plan_read">வாசி</string>

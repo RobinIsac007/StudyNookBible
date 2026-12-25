@@ -15,6 +15,8 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,6 +29,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.studynookbible.core.designsystem.AppIcon
+import com.studynookbible.core.designsystem.CardPattern
+import com.studynookbible.core.designsystem.Icon
+import com.studynookbible.core.designsystem.cardPattern
 import com.studynookbible.core.designsystem.Spacing
 import com.studynookbible.core.domain.plan.ChapterRef
 import com.studynookbible.core.domain.plan.PlanStatus
@@ -50,9 +56,13 @@ internal fun statusText(status: PlanStatus): String = when (status) {
 }
 
 @Composable
-internal fun StatusChip(status: PlanStatus) {
+internal fun StatusChip(status: PlanStatus, onTint: Boolean = false) {
     val behind = status is PlanStatus.Behind
-    val container = if (behind) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.primaryContainer
+    val container = when {
+        behind -> MaterialTheme.colorScheme.errorContainer
+        onTint -> MaterialTheme.colorScheme.surface.copy(alpha = .55f)
+        else -> MaterialTheme.colorScheme.primaryContainer
+    }
     val content = if (behind) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onPrimaryContainer
     Surface(color = container, shape = CircleShape) {
         Row(Modifier.padding(horizontal = 10.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -62,49 +72,78 @@ internal fun StatusChip(status: PlanStatus) {
     }
 }
 
-/** The main card for a plan: progress, status and today's reading with one tap to start. */
+/**
+ * The main card for a plan, today's reading first: what to read, one tap to start it, then where the plan stands.
+ * [lead] tints it as the head of the Plans screen, where its [pattern] also drifts.
+ */
 @Composable
-internal fun PlanHeroCard(card: PlanCardUi, onOpen: () -> Unit, onRead: (ChapterRef) -> Unit, modifier: Modifier = Modifier) {
+internal fun PlanHeroCard(
+    card: PlanCardUi,
+    onOpen: () -> Unit,
+    onRead: (ChapterRef) -> Unit,
+    modifier: Modifier = Modifier,
+    pattern: CardPattern = CardPattern.Waves,
+    lead: Boolean = false,
+) {
+    val container = if (lead) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
     Card(
         onClick = onOpen,
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.extraLarge,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        colors = CardDefaults.cardColors(containerColor = container),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (lead) 3.dp else 1.dp),
     ) {
-        Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
-                ProgressRing(card.progress, 60.dp)
+        val ink = LocalContentColor.current
+        val faint = ink.copy(alpha = .72f)
+        val patternColor = if (lead) ink.copy(alpha = .3f) else MaterialTheme.colorScheme.primary.copy(alpha = .28f)
+        Column(
+            Modifier.fillMaxWidth().cardPattern(pattern, patternColor, animate = lead).padding(Spacing.l),
+            verticalArrangement = Arrangement.spacedBy(Spacing.m),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                     Text(card.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Text(stringResource(R.string.plan_day_of, card.dayNumber, card.totalDays), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    StatusChip(card.status)
+                    StatusChip(card.status, onTint = lead)
+                }
+                ProgressRing(card.progress, 52.dp, track = ink.copy(alpha = .15f))
+            }
+            if (card.status == PlanStatus.Completed) {
+                Text(stringResource(R.string.plan_complete_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        if (card.isTodayDone) stringResource(R.string.plan_today_done) else stringResource(R.string.plan_day_of, card.dayNumber, card.totalDays).uppercase(),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Text(card.reading, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+                val next = card.nextChapter
+                if (next != null && card.status != PlanStatus.Paused) Button(onClick = { onRead(next) }, modifier = Modifier.fillMaxWidth()) {
+                    Icon(AppIcon.MenuBook, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Text(
+                        if (card.isTodayDone) stringResource(R.string.plan_read_ahead) else stringResource(R.string.plan_read),
+                        Modifier.padding(start = Spacing.s),
+                    )
                 }
             }
-            when {
-                card.status == PlanStatus.Completed -> Text(stringResource(R.string.plan_complete_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-                else -> Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large) {
-                    Row(Modifier.fillMaxWidth().padding(Spacing.m), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(
-                                if (card.isTodayDone) stringResource(R.string.plan_today_done) else stringResource(R.string.plan_day, card.dayNumber),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                            Text(card.reading, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        }
-                        val next = card.nextChapter
-                        if (next != null && card.status != PlanStatus.Paused) Button(onClick = { onRead(next) }) {
-                            Text(if (card.isTodayDone) stringResource(R.string.plan_read_ahead) else stringResource(R.string.plan_read))
-                        }
-                    }
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                LinearProgressIndicator(
+                    progress = { card.progress.coerceIn(0f, 1f) },
+                    modifier = Modifier.fillMaxWidth(),
+                    trackColor = ink.copy(alpha = .12f),
+                    drawStopIndicator = {},
+                )
+                Row(Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.plan_chapters_read, card.readChapters, card.totalChapters), Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = faint)
+                    if (card.daysReadThisMonth > 0) Text(
+                        pluralStringResource(R.plurals.plan_days_read_month, card.daysReadThisMonth, card.daysReadThisMonth),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = faint,
+                    )
                 }
             }
-            if (card.daysReadThisMonth > 0) Text(
-                pluralStringResource(R.plurals.plan_days_read_month, card.daysReadThisMonth, card.daysReadThisMonth),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
     }
 }

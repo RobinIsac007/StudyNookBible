@@ -14,6 +14,12 @@
     <string name="plans_see_all">See all</string>
     <string name="plans_find_title">Find a plan that fits your pace</string>
     <string name="plans_find_body">From the Gospels in 30 days to the whole Bible in a year.</string>
+    <string name="plans_quick_start">Start the Gospels in 30 days</string>
+    <string name="plans_suggested">Suggested</string>
+    <plurals name="plans_finished_count">
+        <item quantity="one">%d finished plan</item>
+        <item quantity="other">%d finished plans</item>
+    </plurals>
 
     <string name="plan_day_of">Day %1$d of %2$d</string>
     <string name="plan_chapters_read">%1$d of %2$d chapters</string>

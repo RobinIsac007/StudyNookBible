@@ -67,22 +67,25 @@ internal fun LibraryScreen(
     onOpenHistory: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).readableWidth()) {
-        Row(Modifier.fillMaxWidth().padding(start = Spacing.xl, end = Spacing.s, top = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.library_title), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-            IconButton(onClick = onOpenHistory) { Icon(AppIcon.History, stringResource(R.string.history_title)) }
-        }
-        PrimaryTabRow(selectedTabIndex = state.tab.ordinal, containerColor = MaterialTheme.colorScheme.background) {
-            LibraryTab.entries.forEach { tab ->
-                val count = when (tab) {
-                    LibraryTab.Highlights -> state.highlights.size
-                    LibraryTab.Bookmarks -> state.bookmarks.size
-                    LibraryTab.Notes -> state.notes.size
+        // The header carries the screen's one moving pattern; the list below stays plain.
+        Column(Modifier.fillMaxWidth().cardPattern(CardPattern.Ribbon, MaterialTheme.colorScheme.primary.copy(alpha = 0.36f), animate = true)) {
+            Row(Modifier.fillMaxWidth().padding(start = Spacing.xl, end = Spacing.s, top = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.library_title), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                IconButton(onClick = onOpenHistory) { Icon(AppIcon.History, stringResource(R.string.history_title)) }
+            }
+            PrimaryTabRow(selectedTabIndex = state.tab.ordinal, containerColor = Color.Transparent) {
+                LibraryTab.entries.forEach { tab ->
+                    val count = when (tab) {
+                        LibraryTab.Highlights -> state.highlights.size
+                        LibraryTab.Bookmarks -> state.bookmarks.size
+                        LibraryTab.Notes -> state.notes.size
+                    }
+                    Tab(
+                        selected = state.tab == tab,
+                        onClick = { onIntent(LibraryIntent.SelectTab(tab)) },
+                        text = { Text(if (count > 0) "${stringResource(tab.title())} · $count" else stringResource(tab.title()), maxLines = 1) },
+                    )
                 }
-                Tab(
-                    selected = state.tab == tab,
-                    onClick = { onIntent(LibraryIntent.SelectTab(tab)) },
-                    text = { Text(if (count > 0) "${stringResource(tab.title())} · $count" else stringResource(tab.title()), maxLines = 1) },
-                )
             }
         }
         if (state.isLoading) return@Column
@@ -122,7 +125,7 @@ private fun SavedList(
                     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
                         val mark = if (item.saved.kind == "highlight") Color(item.saved.color) else MaterialTheme.colorScheme.primary
                         Box(Modifier.width(5.dp).fillMaxHeight().background(mark))
-                        Column(Modifier.weight(1f).cardPattern(CardPattern.Ribbon).padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                             Text(item.reference, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                             Text(item.text, style = MaterialTheme.typography.bodyLarge, maxLines = 4, overflow = TextOverflow.Ellipsis)
                         }
@@ -141,7 +144,7 @@ private fun NoteList(notes: List<NoteItem>, onOpen: (String) -> Unit, onDelete: 
         items(notes, key = { it.note.id }) { item ->
             Deletable(onDelete = { onDelete(item.note) }) {
                 Surface(onClick = { onOpen(item.note.id) }, shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface) {
-                    Column(Modifier.fillMaxWidth().cardPattern(CardPattern.Ribbon).padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(item.reference, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
                             Text(dates.format(Date(item.note.updatedAt)), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

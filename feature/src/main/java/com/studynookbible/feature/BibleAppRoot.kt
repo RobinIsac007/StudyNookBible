@@ -228,15 +228,12 @@ private fun HomeScreen(
         }
         item {
             Card(onClick=onReader,shape=RoundedCornerShape(28.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primary),elevation=CardDefaults.cardElevation(defaultElevation=4.dp)) {
-                Row(Modifier.fillMaxWidth().heightIn(min=190.dp).cardPattern(CardPattern.Waves,MaterialTheme.colorScheme.onPrimary.copy(alpha=.42f),animate=true).padding(19.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                    Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(9.dp)) {
-                        Surface(color=MaterialTheme.colorScheme.onPrimary.copy(alpha=.12f),shape=RoundedCornerShape(50)) { Text(stringResource(if(firstVisit)R.string.home_start_here else R.string.home_pick_up),Modifier.padding(horizontal=10.dp,vertical=6.dp),style=MaterialTheme.typography.labelSmall,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onPrimary) }
-                        Text(stringResource(if(firstVisit)R.string.home_start else R.string.home_continue),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onPrimary)
-                        Text("${currentBook?.englishName?:"John"} ${s.position?.chapter?:1}:${s.position?.verse?:1}",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Medium,color=MaterialTheme.colorScheme.onPrimary)
-                        Text(currentBookName?:stringResource(R.string.home_quiet),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimary.copy(alpha=.78f),maxLines=1,overflow=TextOverflow.Ellipsis)
-                        Surface(color=MaterialTheme.colorScheme.onPrimary,shape=RoundedCornerShape(14.dp)) { Text(stringResource(R.string.home_open_bible),Modifier.padding(horizontal=13.dp,vertical=9.dp),style=MaterialTheme.typography.labelMedium,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.primary) }
-                    }
-                    HomeBookIllustration(Modifier.size(width=94.dp,height=116.dp))
+                Column(Modifier.fillMaxWidth().heightIn(min=190.dp).cardPattern(CardPattern.BottomWaves,MaterialTheme.colorScheme.onPrimary.copy(alpha=.42f),animate=true).padding(19.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
+                    Surface(color=MaterialTheme.colorScheme.onPrimary.copy(alpha=.12f),shape=RoundedCornerShape(50)) { Text(stringResource(if(firstVisit)R.string.home_start_here else R.string.home_pick_up),Modifier.padding(horizontal=10.dp,vertical=6.dp),style=MaterialTheme.typography.labelSmall,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onPrimary) }
+                    Text(stringResource(if(firstVisit)R.string.home_start else R.string.home_continue),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onPrimary)
+                    Text("${currentBook?.englishName?:"John"} ${s.position?.chapter?:1}:${s.position?.verse?:1}",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Medium,color=MaterialTheme.colorScheme.onPrimary)
+                    Text(currentBookName?:stringResource(R.string.home_quiet),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimary.copy(alpha=.78f),maxLines=1,overflow=TextOverflow.Ellipsis)
+                    Surface(color=MaterialTheme.colorScheme.onPrimary,shape=RoundedCornerShape(14.dp)) { Text(stringResource(R.string.home_open_bible),Modifier.padding(horizontal=13.dp,vertical=9.dp),style=MaterialTheme.typography.labelMedium,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.primary) }
                 }
             }
         }
@@ -294,16 +291,5 @@ private fun HomeActionGlyph(kind:String,modifier:Modifier=Modifier) {
             "ask"->{drawCircle(green,radius=size.minDimension*.34f,center=Offset(size.width*.5f,size.height*.45f),style=Stroke(sw));drawLine(green,Offset(size.width*.5f,size.height*.78f),Offset(size.width*.5f,size.height*.83f),sw);drawCircle(green,radius=sw*.55f,center=Offset(size.width*.5f,size.height*.6f))}
             else->{drawPath(Path().apply{moveTo(size.width*.5f,size.height*.88f);cubicTo(size.width*.38f,size.height*.78f,size.width*.1f,size.height*.56f,size.width*.1f,size.height*.32f);cubicTo(size.width*.1f,size.height*.09f,size.width*.39f,size.height*.08f,size.width*.5f,size.height*.28f);cubicTo(size.width*.61f,size.height*.08f,size.width*.9f,size.height*.09f,size.width*.9f,size.height*.32f);cubicTo(size.width*.9f,size.height*.56f,size.width*.62f,size.height*.78f,size.width*.5f,size.height*.88f);close()},green,style=Stroke(sw))}
         }
-    }
-}
-
-@Composable
-private fun HomeBookIllustration(modifier:Modifier=Modifier) {
-    val page = MaterialTheme.colorScheme.onPrimary
-    val line = page.copy(alpha = .7f)
-    Canvas(modifier.clip(RoundedCornerShape(26.dp)).background(page.copy(alpha=.09f)).padding(12.dp)) {
-        val p=Path().apply{moveTo(size.width*.06f,size.height*.18f);cubicTo(size.width*.25f,size.height*.1f,size.width*.41f,size.height*.17f,size.width*.5f,size.height*.3f);cubicTo(size.width*.59f,size.height*.17f,size.width*.75f,size.height*.1f,size.width*.94f,size.height*.18f);lineTo(size.width*.94f,size.height*.78f);cubicTo(size.width*.74f,size.height*.71f,size.width*.6f,size.height*.72f,size.width*.5f,size.height*.86f);cubicTo(size.width*.4f,size.height*.72f,size.width*.26f,size.height*.71f,size.width*.06f,size.height*.78f);close()}
-        drawPath(p,page.copy(alpha=.12f));drawPath(p,line,style=Stroke(width=size.minDimension*.025f));drawLine(page,Offset(size.width*.5f,size.height*.3f),Offset(size.width*.5f,size.height*.86f),size.minDimension*.025f)
-        for(i in 0..2){val y=size.height*(.44f+i*.1f);drawLine(line,Offset(size.width*.14f,y),Offset(size.width*.39f,y),size.minDimension*.018f);drawLine(line,Offset(size.width*.61f,y),Offset(size.width*.86f,y),size.minDimension*.018f)}
     }
 }

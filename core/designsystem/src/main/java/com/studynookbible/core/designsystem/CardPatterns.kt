@@ -23,8 +23,11 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.PI
 import kotlin.math.sin
 
-/** Fine line art behind a card's content. Each screen keeps to one, so the screen reads as a set. */
-enum class CardPattern { Waves, Ribbon, Rosette, Dots }
+/**
+ * Fine line art behind a card's content. Each screen keeps to one, so the screen reads as a set.
+ * [BottomWaves] runs along the card's foot, for a card whose right side is taken.
+ */
+enum class CardPattern { Waves, BottomWaves, Ribbon, Rosette, Dots }
 
 /**
  * Draws [pattern] behind the content, kept to the right so text on the left stays clear.
@@ -45,6 +48,7 @@ fun Modifier.cardPattern(
     return drawBehind {
         when (pattern) {
             CardPattern.Waves -> drawWaves(color, phase)
+            CardPattern.BottomWaves -> drawBottomWaves(color, phase)
             CardPattern.Ribbon -> drawRibbon(color, phase)
             CardPattern.Rosette -> drawRosette(color, phase)
             CardPattern.Dots -> drawDots(color, phase)
@@ -76,6 +80,26 @@ private fun DrawScope.drawWaves(color: Color, phase: Float, lines: Int = 18) {
             val x = startX + (w - startX) * t
             val y = base - amp * sin(t * PI.toFloat() * 1.4f + shift + k * 0.9f) - h * 0.28f * t * (1f - k * 0.4f)
             if (s == 0) path.moveTo(x, y) else path.lineTo(x, y)
+        }
+        drawPath(path, brush, style = stroke)
+    }
+}
+
+/** Silk lines across the whole width in the bottom part of the card, rising softly to the right. */
+private fun DrawScope.drawBottomWaves(color: Color, phase: Float, lines: Int = 16) {
+    val w = size.width
+    val band = minOf(size.height * 0.5f, 110.dp.toPx())
+    val top = size.height - band
+    val brush = Brush.horizontalGradient(0f to color.a(0.15f), 0.5f to color.a(0.4f), 1f to color.a(0.6f), startX = 0f, endX = w)
+    val stroke = Stroke(width = 0.9.dp.toPx(), cap = StrokeCap.Round)
+    val shift = phase * 2f * PI.toFloat()
+    for (i in 0 until lines) {
+        val k = i / (lines - 1f)
+        val path = Path()
+        for (s in 0..36) {
+            val t = s / 36f
+            val y = top + band * (0.3f + 0.75f * k) - band * 0.22f * sin(t * PI.toFloat() * 1.6f + shift + k * 0.8f) - band * 0.25f * t * (1f - k)
+            if (s == 0) path.moveTo(0f, y) else path.lineTo(w * t, y)
         }
         drawPath(path, brush, style = stroke)
     }

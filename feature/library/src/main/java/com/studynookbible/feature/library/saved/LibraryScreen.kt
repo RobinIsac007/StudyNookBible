@@ -64,7 +64,7 @@ internal fun LibraryScreen(
     onOpenNote: (noteId: String) -> Unit,
     onOpenHistory: () -> Unit,
 ) {
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).readableWidth()) {
         Row(Modifier.fillMaxWidth().padding(start = Spacing.xl, end = Spacing.s, top = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.library_title), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             IconButton(onClick = onOpenHistory) { Icon(AppIcon.History, stringResource(R.string.history_title)) }
@@ -111,7 +111,7 @@ private fun SavedList(
     onOpen: (SavedPassage) -> Unit,
     onDelete: (SavedPassage) -> Unit,
 ) {
-    LazyColumn(Modifier.readableWidth(), contentPadding = PaddingValues(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    LazyColumn(contentPadding = PaddingValues(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         item { header() }
         if (items.isEmpty()) item { Empty(empty) }
         items(items, key = { it.saved.id }) { item ->
@@ -134,7 +134,7 @@ private fun SavedList(
 @Composable
 private fun NoteList(notes: List<NoteItem>, onOpen: (String) -> Unit, onDelete: (UserNote) -> Unit) {
     val dates = DateFormat.getDateInstance(DateFormat.MEDIUM)
-    LazyColumn(Modifier.readableWidth(), contentPadding = PaddingValues(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    LazyColumn(contentPadding = PaddingValues(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         if (notes.isEmpty()) item { Empty(R.string.library_empty_notes) }
         items(notes, key = { it.note.id }) { item ->
             Deletable(onDelete = { onDelete(item.note) }) {

@@ -85,10 +85,10 @@ fun OnboardingRoute(onFinished: (openPlans: Boolean) -> Unit) {
 private fun OnboardingScreen(state: OnboardingState, onIntent: (OnboardingIntent) -> Unit) {
     BackHandler(enabled = state.step != Step.Bible) { onIntent(OnboardingIntent.Back) }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-    Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 24.dp)) {
+    Column(Modifier.fillMaxSize().safeDrawingPadding().readableWidth().padding(horizontal = 24.dp)) {
         Progress(state.step)
         AnimatedContent(state.step, Modifier.weight(1f), label = "step") { step ->
-            Column(Modifier.fillMaxSize().readableWidth().verticalScroll(rememberScrollState()).padding(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 when (step) {
                     Step.Bible -> BibleStep(state, onIntent)
                     Step.Comfort -> ComfortStep(state, onIntent)

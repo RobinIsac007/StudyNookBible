@@ -62,22 +62,24 @@ internal fun AssistantScreen(state: AssistantState, onIntent: (AssistantIntent) 
         AppTopBar(stringResource(R.string.assistant_title), onBack) {
             IconButton(onClick = onOpenSetup) { Icon(AppIcon.Settings, stringResource(R.string.assistant_model_settings)) }
         }
-        if (!state.modelInstalled) ModelBanner(onOpenSetup)
-        if (state.focus != null) InputChip(
-            selected = true,
-            onClick = { onIntent(AssistantIntent.ClearFocus) },
-            label = { Text(stringResource(R.string.assistant_about, state.focusLabel)) },
-            trailingIcon = { Icon(AppIcon.Close, stringResource(R.string.assistant_clear_focus), Modifier.size(16.dp)) },
-            modifier = Modifier.padding(horizontal = 16.dp),
-        )
-        val list = rememberLazyListState()
-        val last = state.turns.lastOrNull()
-        LaunchedEffect(state.turns.size, last?.draft?.length, last?.status) { if (state.turns.isNotEmpty()) list.animateScrollToItem(state.turns.lastIndex) }
-        if (state.turns.isEmpty()) Welcome(state, onIntent, Modifier.weight(1f))
-        else LazyColumn(Modifier.weight(1f).readableWidth(), state = list, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            items(state.turns, key = Turn::id) { TurnItem(it, onIntent, onOpenSetup) }
+        Column(Modifier.weight(1f).readableWidth()) {
+            if (!state.modelInstalled) ModelBanner(onOpenSetup)
+            if (state.focus != null) InputChip(
+                selected = true,
+                onClick = { onIntent(AssistantIntent.ClearFocus) },
+                label = { Text(stringResource(R.string.assistant_about, state.focusLabel)) },
+                trailingIcon = { Icon(AppIcon.Close, stringResource(R.string.assistant_clear_focus), Modifier.size(16.dp)) },
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+            val list = rememberLazyListState()
+            val last = state.turns.lastOrNull()
+            LaunchedEffect(state.turns.size, last?.draft?.length, last?.status) { if (state.turns.isNotEmpty()) list.animateScrollToItem(state.turns.lastIndex) }
+            if (state.turns.isEmpty()) Welcome(state, onIntent, Modifier.weight(1f))
+            else LazyColumn(Modifier.weight(1f), state = list, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                items(state.turns, key = Turn::id) { TurnItem(it, onIntent, onOpenSetup) }
+            }
+            InputBar(state, onIntent)
         }
-        InputBar(state, onIntent)
     }
 }
 

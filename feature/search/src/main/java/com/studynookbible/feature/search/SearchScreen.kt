@@ -54,7 +54,7 @@ import com.studynookbible.core.designsystem.Spacing
 @Composable
 internal fun SearchScreen(state: SearchState, onIntent: (SearchIntent) -> Unit, onBack: () -> Unit) {
     val keyboard = LocalSoftwareKeyboardController.current
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).readableWidth()) {
         SearchField(state.query, onIntent, onBack)
         Filters(state, onIntent)
         Box(Modifier.fillMaxWidth().height(2.dp)) {
@@ -124,7 +124,7 @@ private fun Filters(state: SearchState, onIntent: (SearchIntent) -> Unit) {
 
 @Composable
 private fun Start(recent: List<String>, onIntent: (SearchIntent) -> Unit) {
-    LazyColumn(Modifier.readableWidth(), contentPadding = PaddingValues(vertical = Spacing.m)) {
+    LazyColumn(contentPadding = PaddingValues(vertical = Spacing.m)) {
         if (recent.isNotEmpty()) {
             item {
                 Row(Modifier.fillMaxWidth().padding(start = Spacing.xl, end = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
@@ -156,7 +156,7 @@ private fun Start(recent: List<String>, onIntent: (SearchIntent) -> Unit) {
 @Composable
 private fun Results(state: SearchState, onIntent: (SearchIntent) -> Unit) {
     val highlight = SpanStyle(background = MaterialTheme.colorScheme.primary.copy(alpha = .18f), fontWeight = FontWeight.SemiBold)
-    LazyColumn(Modifier.readableWidth(), contentPadding = PaddingValues(bottom = Spacing.xl)) {
+    LazyColumn(contentPadding = PaddingValues(bottom = Spacing.xl)) {
         state.reference?.let { ref -> item(key = "reference") { ReferenceCard(ref) { onIntent(SearchIntent.OpenReference) } } }
         // A reference with no word matches needs no "no verses" line under it.
         if (state.reference == null || state.total > 0) item(key = "count") {
